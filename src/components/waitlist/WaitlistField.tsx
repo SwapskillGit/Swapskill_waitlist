@@ -41,7 +41,7 @@ export function WaitlistField({ field, value, error, onChange }: Props) {
         />
       ) : field.type === "select" ? (
         <Select
-          value={typeof value === "string" && value ? value : undefined}
+          value={typeof value === "string" ? value : ""}
           onValueChange={onChange}
         >
           <SelectTrigger id={id} aria-invalid={!!error} aria-describedby={describedBy}>
