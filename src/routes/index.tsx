@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { WaitlistFlow } from "@/components/waitlist/WaitlistFlow";
+import { JoinWaitlistButton } from "@/components/waitlist/JoinWaitlistButton";
+import { WaitlistDialog } from "@/components/waitlist/WaitlistDialog";
+import { WaitlistProvider } from "@/components/waitlist/waitlist-context";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,25 +28,52 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <main className="min-h-screen bg-background px-4 py-16">
-      <div className="mx-auto w-full max-w-2xl">
-        <header className="text-center">
-          <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">
-            SwapSkill
-          </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-            Join the waitlist
-          </h1>
-          <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
-            Students, startups, mentors, institutions and companies — tell us who you are and get
-            early access.
-          </p>
-        </header>
+    <WaitlistProvider>
+      <header className="border-b border-border">
+        <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-4">
+          <span className="text-lg font-semibold tracking-tight">SwapSkill</span>
+          <JoinWaitlistButton className="rounded-full" />
+        </nav>
+      </header>
 
-        <section className="mt-10">
-          <WaitlistFlow />
+      <main className="bg-background">
+        <section className="mx-auto max-w-3xl px-4 py-20 text-center sm:py-28">
+          <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">
+            Coming soon
+          </p>
+          <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">
+            Where Skills Meet Opportunity.
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-muted-foreground">
+            SwapSkill connects students, startups, mentors, institutions and companies through
+            skills, collaboration and real-world opportunities.
+          </p>
+          <div className="mt-8 flex justify-center">
+            <JoinWaitlistButton size="lg" className="rounded-full">
+              Join the Waitlist
+            </JoinWaitlistButton>
+          </div>
         </section>
-      </div>
-    </main>
+
+        <section className="border-t border-border bg-muted/30">
+          <div className="mx-auto max-w-3xl px-4 py-20 text-center">
+            <h2 className="text-3xl font-semibold tracking-tight">
+              Ready to be part of what's next?
+            </h2>
+            <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
+              Join the SwapSkill waitlist and be among the first to experience a new way to learn,
+              collaborate and create opportunities.
+            </p>
+            <div className="mt-8 flex justify-center">
+              <JoinWaitlistButton size="lg" className="rounded-full">
+                Join the Waitlist
+              </JoinWaitlistButton>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <WaitlistDialog />
+    </WaitlistProvider>
   );
 }
