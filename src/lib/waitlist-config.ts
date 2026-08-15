@@ -1,0 +1,195 @@
+/**
+ * Single source of truth for the SwapSkill waitlist.
+ *
+ * Every field declared here is rendered by the form AND persisted to the
+ * `waitlist_submissions` table (core columns + `role_details` JSONB).
+ * Adding a field here is enough for it to be collected and stored.
+ */
+
+export type WaitlistRole = "student" | "startup" | "mentor" | "institution" | "company";
+
+export type FieldType = "text" | "email" | "tel" | "textarea" | "select" | "multiselect" | "number";
+
+export interface FieldConfig {
+  /** key used in role_details JSONB */
+  name: string;
+  label: string;
+  type: FieldType;
+  required?: boolean;
+  placeholder?: string;
+  options?: string[];
+}
+
+export interface RoleConfig {
+  id: WaitlistRole;
+  label: string;
+  description: string;
+  fields: FieldConfig[];
+}
+
+export const ROLES: RoleConfig[] = [
+  {
+    id: "student",
+    label: "Student",
+    description: "Learn, swap skills and get discovered by startups.",
+    fields: [
+      { name: "college", label: "College / University", type: "text", required: true },
+      { name: "course", label: "Course", type: "text", required: true },
+      {
+        name: "graduation_year",
+        label: "Graduation year",
+        type: "select",
+        required: true,
+        options: ["2026", "2027", "2028", "2029", "2030", "2031"],
+      },
+      {
+        name: "skills",
+        label: "Skills",
+        type: "multiselect",
+        required: true,
+        options: [
+          "Web Development",
+          "Mobile Development",
+          "UI/UX Design",
+          "Data Science",
+          "AI / ML",
+          "Marketing",
+          "Content Writing",
+          "Video Editing",
+          "Business / Finance",
+          "Other",
+        ],
+      },
+    ],
+  },
+  {
+    id: "startup",
+    label: "Startup",
+    description: "Find student talent and collaborators early.",
+    fields: [
+      { name: "startup_name", label: "Startup name", type: "text", required: true },
+      {
+        name: "startup_stage",
+        label: "Startup stage",
+        type: "select",
+        required: true,
+        options: ["Idea", "Pre-seed", "Seed", "Series A", "Growth", "Bootstrapped"],
+      },
+      {
+        name: "roles_needed",
+        label: "Roles needed",
+        type: "multiselect",
+        required: true,
+        options: [
+          "Engineering",
+          "Design",
+          "Product",
+          "Marketing",
+          "Sales",
+          "Operations",
+          "Content",
+          "Finance",
+        ],
+      },
+      { name: "website_or_linkedin", label: "Website / LinkedIn", type: "text" },
+      { name: "startup_description", label: "Startup description", type: "textarea" },
+    ],
+  },
+  {
+    id: "mentor",
+    label: "Mentor",
+    description: "Guide students and early founders.",
+    fields: [
+      {
+        name: "areas_of_expertise",
+        label: "Areas of expertise",
+        type: "multiselect",
+        required: true,
+        options: [
+          "Engineering",
+          "Product",
+          "Design",
+          "Data / AI",
+          "Marketing",
+          "Sales",
+          "Fundraising",
+          "Career Guidance",
+        ],
+      },
+      { name: "years_of_experience", label: "Years of experience", type: "number", required: true },
+      { name: "current_role", label: "Current role", type: "text", required: true },
+      { name: "linkedin_profile", label: "LinkedIn profile", type: "text" },
+      { name: "company_or_firm", label: "Company / Firm", type: "text" },
+    ],
+  },
+  {
+    id: "institution",
+    label: "Institution / TPO",
+    description: "Bring SwapSkill to your campus.",
+    fields: [
+      { name: "institution_name", label: "Institution name", type: "text", required: true },
+      {
+        name: "institution_role",
+        label: "Your role",
+        type: "select",
+        required: true,
+        options: ["TPO", "Faculty", "Head of Department", "Administration", "Other"],
+      },
+      { name: "number_of_students", label: "Number of students", type: "number", required: true },
+      { name: "department", label: "Department", type: "text" },
+    ],
+  },
+  {
+    id: "company",
+    label: "Company",
+    description: "Hire and collaborate with vetted talent.",
+    fields: [
+      { name: "company_name", label: "Company name", type: "text", required: true },
+      {
+        name: "industry",
+        label: "Industry",
+        type: "select",
+        required: true,
+        options: [
+          "Technology",
+          "Finance",
+          "Healthcare",
+          "Education",
+          "E-commerce",
+          "Manufacturing",
+          "Consulting",
+          "Other",
+        ],
+      },
+      {
+        name: "hiring_needs",
+        label: "Hiring / collaboration needs",
+        type: "multiselect",
+        required: true,
+        options: ["Internships", "Full-time hiring", "Freelance projects", "Campus partnerships", "Mentorship"],
+      },
+      {
+        name: "company_size",
+        label: "Company size",
+        type: "select",
+        required: true,
+        options: ["1-10", "11-50", "51-200", "201-1000", "1000+"],
+      },
+    ],
+  },
+];
+
+export const COMMON_FIELDS: FieldConfig[] = [
+  { name: "full_name", label: "Full name", type: "text", required: true },
+  { name: "email", label: "Email", type: "email", required: true },
+  { name: "contact_number", label: "Contact number", type: "tel", required: true },
+  { name: "state", label: "State", type: "text", required: true },
+  { name: "city", label: "City", type: "text", required: true },
+  { name: "additional_notes", label: "Anything else you'd like to share?", type: "textarea" },
+];
+
+export const getRoleConfig = (role: WaitlistRole): RoleConfig =>
+  ROLES.find((r) => r.id === role)!;
+
+export type FieldValue = string | string[];
+export type WaitlistFormValues = Record<string, FieldValue>;
