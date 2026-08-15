@@ -16,7 +16,10 @@ import {
   Wrench,
 } from "lucide-react";
 
+import { AmbientLayer } from "@/components/background/AmbientLayer";
+import { HeroBackdrop } from "@/components/background/HeroBackdrop";
 import { BuiltForEveryone } from "@/components/BuiltForEveryone";
+
 import { Reveal } from "@/components/Reveal";
 import { TiltCard } from "@/components/TiltCard";
 import { Button } from "@/components/ui/button";
@@ -167,12 +170,8 @@ function Hero() {
   return (
     <section id="home" className="relative isolate overflow-hidden">
       {/* Layered ambient depth — purely decorative, very low contrast */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(60%_100%_at_50%_0%,color-mix(in_oklab,var(--color-student)_12%,transparent),transparent_70%)]" />
-        <div className="float-slow absolute -left-24 top-24 h-72 w-72 rounded-full bg-student/10 blur-3xl" />
-        <div className="float-slower absolute -right-20 top-44 h-80 w-80 rounded-full bg-company/10 blur-3xl" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
-      </div>
+      <HeroBackdrop />
+
       <div className="mx-auto max-w-3xl px-4 py-24 text-center sm:py-32">
       <Reveal>
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
@@ -231,7 +230,8 @@ function Hero() {
 
 function About() {
   return (
-    <section id="about" className="border-t border-border bg-gradient-to-b from-background to-muted/20 py-24">
+    <section id="about" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-background to-muted/20 py-24">
+      <AmbientLayer variant="left" />
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           What is SwapSkill?
@@ -275,7 +275,8 @@ function About() {
 
 function HowItWorks() {
   return (
-    <section id="how-it-works" className="border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
+    <section id="how-it-works" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
+      <AmbientLayer variant="right" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           How it works
@@ -311,7 +312,8 @@ function HowItWorks() {
 
 function WhySwapSkill() {
   return (
-    <section className="border-t border-border py-24">
+    <section className="relative isolate overflow-hidden border-t border-border py-24">
+      <AmbientLayer variant="center" />
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           Why SwapSkill
@@ -348,7 +350,8 @@ function WhoItsFor() {
   const { openWaitlist, selectRole } = useWaitlist();
 
   return (
-    <section id="who-its-for" className="border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
+    <section id="who-its-for" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
+      <AmbientLayer variant="split" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           Who it's for
