@@ -7,10 +7,20 @@
  */
 
 import { STATES, STATE_CITIES } from "./india-locations";
+import { COLLEGES, COURSES, SKILLS } from "./waitlist-options";
 
 export type WaitlistRole = "student" | "startup" | "mentor" | "institution" | "company";
 
-export type FieldType = "text" | "email" | "tel" | "textarea" | "select" | "multiselect" | "number";
+export type FieldType =
+  | "text"
+  | "email"
+  | "tel"
+  | "textarea"
+  | "select"
+  | "multiselect"
+  | "number"
+  /** free text input with a dropdown of suggestions (type or choose) */
+  | "combobox";
 
 export interface FieldConfig {
   /** key used in role_details JSONB */
@@ -26,6 +36,8 @@ export interface FieldConfig {
   dependsOn?: string;
   /** options keyed by the value of `dependsOn` */
   optionsBy?: Record<string, string[]>;
+  /** multiselect: let users add their own values */
+  allowCustom?: boolean;
   /** render across both grid columns */
   full?: boolean;
 }
@@ -43,8 +55,22 @@ export const ROLES: RoleConfig[] = [
     label: "Student",
     description: "Learn, swap skills and get discovered by startups.",
     fields: [
-      { name: "college", label: "College / University", type: "text", required: true, placeholder: "e.g. XYZ College of Engineering" },
-      { name: "course", label: "Course", type: "text", required: true, placeholder: "e.g. B.Tech Computer Science" },
+      {
+        name: "college",
+        label: "College / University",
+        type: "combobox",
+        required: true,
+        placeholder: "Type or choose your college",
+        options: COLLEGES,
+      },
+      {
+        name: "course",
+        label: "Course",
+        type: "combobox",
+        required: true,
+        placeholder: "Type or choose your course",
+        options: COURSES,
+      },
       {
         name: "graduation_year",
         label: "Graduation year",
@@ -58,18 +84,9 @@ export const ROLES: RoleConfig[] = [
         label: "Skills you have",
         type: "multiselect",
         required: true,
-        options: [
-          "Web Development",
-          "Mobile Development",
-          "UI/UX Design",
-          "Data Science",
-          "AI / ML",
-          "Marketing",
-          "Content Writing",
-          "Video Editing",
-          "Business / Finance",
-          "Other",
-        ],
+        allowCustom: true,
+        help: "Choose from the list or type your own and press Add.",
+        options: SKILLS,
       },
     ],
   },
@@ -155,7 +172,20 @@ export const ROLES: RoleConfig[] = [
         required: true,
         options: ["TPO", "Faculty", "Head of Department", "Administration", "Other"],
       },
-      { name: "number_of_students", label: "Number of students", type: "number", required: true },
+      {
+        name: "number_of_students",
+        label: "Number of students",
+        type: "select",
+        required: true,
+        options: ["Under 500", "500-1,000", "1,000-2,500", "2,500-5,000", "5,000-10,000", "10,000+"],
+      },
+      {
+        name: "number_of_departments",
+        label: "Number of departments",
+        type: "select",
+        required: true,
+        options: ["1-5", "6-10", "11-15", "16-20", "21-30", "30+"],
+      },
       { name: "department", label: "Department (optional)", type: "text", placeholder: "e.g. Computer Science" },
     ],
   },
@@ -187,7 +217,7 @@ export const ROLES: RoleConfig[] = [
         label: "Hiring / collaboration needs",
         type: "multiselect",
         required: true,
-        options: ["Internships", "Full-time hiring", "Freelance projects", "Campus partnerships", "Mentorship"],
+        options: ["Internships", "Full-time hiring", "Projects", "Mentorship"],
       },
       {
         name: "company_size",
@@ -220,8 +250,9 @@ export const COMMON_FIELDS: FieldConfig[] = [
   {
     name: "city",
     label: "City",
-    type: "select",
+    type: "combobox",
     required: true,
+    placeholder: "Type or choose your city",
     dependsOn: "state",
     optionsBy: STATE_CITIES,
   },
