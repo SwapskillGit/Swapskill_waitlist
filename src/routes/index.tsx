@@ -230,7 +230,8 @@ function Hero() {
 
 function About() {
   return (
-    <section id="about" className="border-t border-border bg-gradient-to-b from-background to-muted/20 py-24">
+    <section id="about" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-background to-muted/20 py-24">
+      <AmbientLayer variant="left" />
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           What is SwapSkill?
@@ -274,7 +275,8 @@ function About() {
 
 function HowItWorks() {
   return (
-    <section id="how-it-works" className="border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
+    <section id="how-it-works" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
+      <AmbientLayer variant="right" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           How it works
@@ -310,7 +312,8 @@ function HowItWorks() {
 
 function WhySwapSkill() {
   return (
-    <section className="border-t border-border py-24">
+    <section className="relative isolate overflow-hidden border-t border-border py-24">
+      <AmbientLayer variant="center" />
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           Why SwapSkill
@@ -347,7 +350,8 @@ function WhoItsFor() {
   const { openWaitlist, selectRole } = useWaitlist();
 
   return (
-    <section id="who-its-for" className="border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
+    <section id="who-its-for" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
+      <AmbientLayer variant="split" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           Who it's for
