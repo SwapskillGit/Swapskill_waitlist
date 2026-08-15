@@ -1,39 +1,15 @@
-import { useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { CheckCircle2, Loader2, X } from "lucide-react";
+import { CheckCircle2, X } from "lucide-react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { supabase } from "@/integrations/supabase/client";
-import { AuthStep } from "./AuthStep";
 import { RoleSelectStep } from "./RoleSelectStep";
 import { WaitlistFormStep } from "./WaitlistFlow";
 import { useWaitlist } from "./waitlist-context";
 
 export function WaitlistDialog() {
-  const { open, closeWaitlist, step, setStep, session, resetAfterSuccess, setValue } =
-    useWaitlist();
-
-  // When an authenticated user reaches the form, make sure they haven't
-  // already registered — no duplicate submissions.
-  useEffect(() => {
-    if (step !== "form" || !session) return;
-    let cancelled = false;
-    setValue("email", session.user.email ?? "");
-    supabase
-      .from("waitlist_submissions")
-      .select("id")
-      .eq("user_id", session.user.id)
-      .maybeSingle()
-      .then(({ data }) => {
-        if (!cancelled && data) setStep("already");
-      });
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [step, session]);
+  const { open, closeWaitlist, step, resetAfterSuccess } = useWaitlist();
 
   return (
     <Dialog open={open} onOpenChange={(next) => (next ? null : closeWaitlist())}>
@@ -67,16 +43,7 @@ export function WaitlistDialog() {
               transition={{ duration: 0.18 }}
             >
               {step === "role" ? <RoleSelectStep /> : null}
-              {step === "auth" ? <AuthStep /> : null}
-              {step === "form" ? (
-                session ? (
-                  <WaitlistFormStep />
-                ) : (
-                  <div className="grid place-items-center py-16">
-                    <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" aria-hidden />
-                  </div>
-                )
-              ) : null}
+              {step === "form" ? <WaitlistFormStep /> : null}
               {step === "done" ? (
                 <div className="py-10 text-center">
                   <CheckCircle2 className="mx-auto h-12 w-12 text-primary" aria-hidden />

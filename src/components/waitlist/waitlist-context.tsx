@@ -4,7 +4,7 @@ import type { Session } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import type { FieldValue, WaitlistFormValues, WaitlistRole } from "@/lib/waitlist-config";
 
-export type WaitlistStep = "role" | "auth" | "form" | "done" | "already";
+export type WaitlistStep = "role" | "form" | "done" | "already";
 
 interface WaitlistState {
   open: boolean;
@@ -21,7 +21,7 @@ interface WaitlistState {
   setValue: (name: string, value: FieldValue) => void;
   setInterest: (n: number) => void;
   resetAfterSuccess: () => void;
-  /** role → auth (if needed) → form */
+  /** role → form */
   continueFromRole: () => void;
 }
 
@@ -81,7 +81,7 @@ export function WaitlistProvider({ children }: { children: React.ReactNode }) {
       },
       continueFromRole: () => {
         if (!selectedRole) return;
-        setStep(session ? "form" : "auth");
+        setStep("form");
       },
     }),
     [open, step, selectedRole, values, interest, session, sessionLoaded, setValue],

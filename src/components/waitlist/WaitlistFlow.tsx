@@ -14,7 +14,7 @@ type Status = "idle" | "submitting" | "error";
 
 /** Step 3: the role-specific form. Submission happens only here. */
 export function WaitlistFormStep() {
-  const { selectedRole, values, setValue, interest, setInterest, setStep, session } = useWaitlist();
+  const { selectedRole, values, setValue, interest, setInterest, setStep } = useWaitlist();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
@@ -51,7 +51,7 @@ export function WaitlistFormStep() {
     setStatus("submitting");
     setErrorMessage("");
     try {
-      await submitWaitlist(selectedRole, values, interest, session?.user.id ?? null);
+      await submitWaitlist(selectedRole, values, interest, null);
       setStep("done");
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "Something went wrong.");
