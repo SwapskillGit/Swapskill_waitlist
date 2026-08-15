@@ -266,8 +266,8 @@
 
   .ambient-grid {
     background-image:
-      linear-gradient(to right, color-mix(in oklab, var(--color-foreground) 4%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklab, var(--color-foreground) 4%, transparent) 1px, transparent 1px);
+      linear-gradient(to right, color-mix(in oklab, var(--color-foreground) 7%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-foreground) 7%, transparent) 1px, transparent 1px);
     background-size: 72px 72px;
     mask-image: radial-gradient(70% 60% at 50% 50%, transparent 40%, black 100%);
   }
@@ -296,11 +296,11 @@
 @keyframes node-pulse {
   0%,
   100% {
-    opacity: 0.12;
+    opacity: 0.25;
     transform: scale(1);
   }
   50% {
-    opacity: 0.3;
+    opacity: 0.6;
     transform: scale(1.25);
   }
 }
