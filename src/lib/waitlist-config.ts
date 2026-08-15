@@ -197,13 +197,39 @@ export const ROLES: RoleConfig[] = [
 ];
 
 export const COMMON_FIELDS: FieldConfig[] = [
-  { name: "full_name", label: "Full name", type: "text", required: true },
-  { name: "email", label: "Email", type: "email", required: true },
-  { name: "contact_number", label: "Contact number", type: "tel", required: true },
-  { name: "state", label: "State", type: "text", required: true },
-  { name: "city", label: "City", type: "text", required: true },
-  { name: "additional_notes", label: "Anything else you'd like to share?", type: "textarea" },
+  {
+    name: "full_name",
+    label: "Full name",
+    type: "text",
+    required: true,
+    placeholder: "Your full name",
+  },
+  { name: "email", label: "Email", type: "email", required: true, placeholder: "you@example.com" },
+  {
+    name: "contact_number",
+    label: "Contact number",
+    type: "tel",
+    required: true,
+    placeholder: "+91 98765 43210",
+  },
+  { name: "state", label: "State", type: "select", required: true, options: STATES },
+  {
+    name: "city",
+    label: "City",
+    type: "select",
+    required: true,
+    dependsOn: "state",
+    optionsBy: STATE_CITIES,
+  },
+  {
+    name: "additional_notes",
+    label: "Anything else you'd like us to know?",
+    type: "textarea",
+    full: true,
+    placeholder: "Optional — anything that helps us understand you better.",
+  },
 ];
+
 
 export const getRoleConfig = (role: WaitlistRole): RoleConfig =>
   ROLES.find((r) => r.id === role)!;
