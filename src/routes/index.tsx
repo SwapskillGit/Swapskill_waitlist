@@ -425,7 +425,9 @@ function Index() {
         <About />
         <HowItWorks />
         <WhySwapSkill />
+        <BuiltForEveryone />
         <WhoItsFor />
+
         <FinalCta />
       </main>
       <SiteFooter />
