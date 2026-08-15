@@ -424,9 +424,9 @@ function Index() {
       <main className="bg-background">
         <Hero />
         <About />
+        <BuiltForEveryone />
         <HowItWorks />
         <WhySwapSkill />
-        <BuiltForEveryone />
         <WhoItsFor />
 
         <FinalCta />
