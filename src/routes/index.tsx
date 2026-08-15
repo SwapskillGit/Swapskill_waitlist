@@ -16,7 +16,10 @@ import {
   Wrench,
 } from "lucide-react";
 
+import { AmbientLayer } from "@/components/background/AmbientLayer";
+import { HeroBackdrop } from "@/components/background/HeroBackdrop";
 import { BuiltForEveryone } from "@/components/BuiltForEveryone";
+
 import { Reveal } from "@/components/Reveal";
 import { TiltCard } from "@/components/TiltCard";
 import { Button } from "@/components/ui/button";
