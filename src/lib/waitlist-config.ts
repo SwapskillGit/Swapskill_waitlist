@@ -6,6 +6,8 @@
  * Adding a field here is enough for it to be collected and stored.
  */
 
+import { STATES, STATE_CITIES } from "./india-locations";
+
 export type WaitlistRole = "student" | "startup" | "mentor" | "institution" | "company";
 
 export type FieldType = "text" | "email" | "tel" | "textarea" | "select" | "multiselect" | "number";
@@ -18,6 +20,14 @@ export interface FieldConfig {
   required?: boolean;
   placeholder?: string;
   options?: string[];
+  /** helper text under the label */
+  help?: string;
+  /** field name this one depends on (e.g. city depends on state) */
+  dependsOn?: string;
+  /** options keyed by the value of `dependsOn` */
+  optionsBy?: Record<string, string[]>;
+  /** render across both grid columns */
+  full?: boolean;
 }
 
 export interface RoleConfig {
@@ -44,7 +54,7 @@ export const ROLES: RoleConfig[] = [
       },
       {
         name: "skills",
-        label: "Skills",
+        label: "Skills you have",
         type: "multiselect",
         required: true,
         options: [
@@ -70,14 +80,14 @@ export const ROLES: RoleConfig[] = [
       { name: "startup_name", label: "Startup name", type: "text", required: true },
       {
         name: "startup_stage",
-        label: "Startup stage",
+        label: "Stage",
         type: "select",
         required: true,
         options: ["Idea", "Pre-seed", "Seed", "Series A", "Growth", "Bootstrapped"],
       },
       {
         name: "roles_needed",
-        label: "Roles needed",
+        label: "Roles you want to fill",
         type: "multiselect",
         required: true,
         options: [
@@ -91,8 +101,15 @@ export const ROLES: RoleConfig[] = [
           "Finance",
         ],
       },
-      { name: "website_or_linkedin", label: "Website / LinkedIn", type: "text" },
-      { name: "startup_description", label: "Startup description", type: "textarea" },
+      { name: "website_or_linkedin", label: "Website / LinkedIn", type: "text", placeholder: "https://" },
+      {
+        name: "startup_description",
+        label: "Tell us about your startup",
+        type: "textarea",
+        full: true,
+        placeholder:
+          "What does your startup do? What problem are you solving \u2014 and if you've restarted before, what changed this time?",
+      },
     ],
   },
   {
@@ -119,7 +136,7 @@ export const ROLES: RoleConfig[] = [
       { name: "years_of_experience", label: "Years of experience", type: "number", required: true },
       { name: "current_role", label: "Current role", type: "text", required: true },
       { name: "linkedin_profile", label: "LinkedIn profile", type: "text" },
-      { name: "company_or_firm", label: "Company / Firm", type: "text" },
+      { name: "company_or_firm", label: "Company / Firm (optional)", type: "text" },
     ],
   },
   {
@@ -130,13 +147,13 @@ export const ROLES: RoleConfig[] = [
       { name: "institution_name", label: "Institution name", type: "text", required: true },
       {
         name: "institution_role",
-        label: "Your role",
+        label: "Your role (TPO / Faculty)",
         type: "select",
         required: true,
         options: ["TPO", "Faculty", "Head of Department", "Administration", "Other"],
       },
       { name: "number_of_students", label: "Number of students", type: "number", required: true },
-      { name: "department", label: "Department", type: "text" },
+      { name: "department", label: "Department (optional)", type: "text" },
     ],
   },
   {
