@@ -1,24 +1,50 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { WaitlistFlow } from "@/components/waitlist/WaitlistFlow";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "SwapSkill Waitlist — Swap skills, build together" },
+      {
+        name: "description",
+        content:
+          "Join the SwapSkill waitlist as a student, startup, mentor, institution or company and get early access.",
+      },
+      { property: "og:title", content: "SwapSkill Waitlist" },
+      {
+        property: "og:description",
+        content:
+          "Join the SwapSkill waitlist as a student, startup, mentor, institution or company and get early access.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="min-h-screen bg-background px-4 py-16">
+      <div className="mx-auto w-full max-w-2xl">
+        <header className="text-center">
+          <p className="text-sm font-medium uppercase tracking-widest text-muted-foreground">
+            SwapSkill
+          </p>
+          <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
+            Join the waitlist
+          </h1>
+          <p className="mx-auto mt-3 max-w-lg text-muted-foreground">
+            Students, startups, mentors, institutions and companies — tell us who you are and get
+            early access.
+          </p>
+        </header>
+
+        <section className="mt-10">
+          <WaitlistFlow />
+        </section>
+      </div>
+    </main>
   );
 }
