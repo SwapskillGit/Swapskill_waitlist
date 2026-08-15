@@ -77,31 +77,71 @@ export function WaitlistField({ field, value, error, dependencyValue, onChange }
             ))}
           </SelectContent>
         </Select>
+      ) : field.type === "combobox" ? (
+        <>
+          <Input
+            id={id}
+            list={`${id}-options`}
+            value={typeof value === "string" ? value : ""}
+            placeholder={field.placeholder}
+            aria-invalid={!!error}
+            aria-describedby={describedBy}
+            className="h-11 rounded-xl"
+            onChange={(e) => onChange(e.target.value)}
+          />
+          <datalist id={`${id}-options`}>
+            {options.map((option) => (
+              <option key={option} value={option} />
+            ))}
+          </datalist>
+        </>
       ) : field.type === "multiselect" ? (
-        <div className="flex flex-wrap gap-2" id={id} aria-describedby={describedBy}>
-          {options.map((option) => {
-            const selected = Array.isArray(value) && value.includes(option);
-            return (
-              <button
-                key={option}
-                type="button"
-                aria-pressed={selected}
-                onClick={() => {
-                  const current = Array.isArray(value) ? value : [];
-                  onChange(selected ? current.filter((v) => v !== option) : [...current, option]);
+        <div className="space-y-3">
+          <div className="flex flex-wrap gap-2" id={id} aria-describedby={describedBy}>
+            {allOptions.map((option) => {
+              const selected = Array.isArray(value) && value.includes(option);
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  aria-pressed={selected}
+                  onClick={() => {
+                    const current = Array.isArray(value) ? value : [];
+                    onChange(selected ? current.filter((v) => v !== option) : [...current, option]);
+                  }}
+                  className={cn(
+                    "rounded-full border px-3.5 py-2 text-sm transition-colors",
+                    selected
+                      ? "border-primary bg-primary text-primary-foreground"
+                      : "border-border bg-background text-muted-foreground hover:border-primary/50",
+                  )}
+                >
+                  {option}
+                </button>
+              );
+            })}
+          </div>
+          {field.allowCustom ? (
+            <div className="flex gap-2">
+              <Input
+                value={custom}
+                placeholder="Add your own..."
+                className="h-10 rounded-xl"
+                onChange={(e) => setCustom(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    addCustom();
+                  }
                 }}
-                className={cn(
-                  "rounded-full border px-3.5 py-2 text-sm transition-colors",
-                  selected
-                    ? "border-primary bg-primary text-primary-foreground"
-                    : "border-border bg-background text-muted-foreground hover:border-primary/50",
-                )}
-              >
-                {option}
-              </button>
-            );
-          })}
+              />
+              <Button type="button" variant="outline" className="h-10 rounded-xl" onClick={addCustom}>
+                Add
+              </Button>
+            </div>
+          ) : null}
         </div>
+
       ) : (
         <Input
           id={id}
