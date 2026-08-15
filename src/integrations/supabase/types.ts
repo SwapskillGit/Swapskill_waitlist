@@ -14,7 +14,51 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      waitlist_submissions: {
+        Row: {
+          additional_notes: string | null
+          city: string
+          contact_number: string
+          created_at: string
+          early_join_interest: number
+          email: string
+          full_name: string
+          id: string
+          role: Database["public"]["Enums"]["waitlist_role"]
+          role_details: Json
+          state: string
+          updated_at: string
+        }
+        Insert: {
+          additional_notes?: string | null
+          city: string
+          contact_number: string
+          created_at?: string
+          early_join_interest?: number
+          email: string
+          full_name: string
+          id?: string
+          role: Database["public"]["Enums"]["waitlist_role"]
+          role_details?: Json
+          state: string
+          updated_at?: string
+        }
+        Update: {
+          additional_notes?: string | null
+          city?: string
+          contact_number?: string
+          created_at?: string
+          early_join_interest?: number
+          email?: string
+          full_name?: string
+          id?: string
+          role?: Database["public"]["Enums"]["waitlist_role"]
+          role_details?: Json
+          state?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -23,7 +67,12 @@ export type Database = {
       [_ in never]: never
     }
     Enums: {
-      [_ in never]: never
+      waitlist_role:
+        | "student"
+        | "startup"
+        | "mentor"
+        | "institution"
+        | "company"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +199,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      waitlist_role: ["student", "startup", "mentor", "institution", "company"],
+    },
   },
 } as const
