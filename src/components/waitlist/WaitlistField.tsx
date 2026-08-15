@@ -31,7 +31,24 @@ export function WaitlistField({ field, value, error, dependencyValue, onChange }
   const options = field.optionsBy
     ? (field.optionsBy[dependencyKey] ?? [])
     : (field.options ?? []);
-  const locked = !!field.dependsOn && !dependencyKey;
+  const locked = !!field.dependsOn && !dependencyKey && field.type === "select";
+
+  const [custom, setCustom] = useState("");
+  const selectedValues = Array.isArray(value) ? value : [];
+  const allOptions: string[] = [
+    ...options,
+    ...selectedValues.filter((v) => !options.includes(v)),
+  ];
+  const addCustom = () => {
+    const next = custom.trim();
+    if (!next || selectedValues.includes(next)) {
+      setCustom("");
+      return;
+    }
+    onChange([...selectedValues, next]);
+    setCustom("");
+  };
+
 
   return (
     <div className={cn("space-y-2", field.full && "sm:col-span-2")}>
