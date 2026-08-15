@@ -1,0 +1,1 @@
+DELETE FROM public.waitlist_submissions WHERE email = 'anon.qa.check@example.com';

@@ -1,10 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import type { Session } from "@supabase/supabase-js";
-
-import { supabase } from "@/integrations/supabase/client";
+import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import type { FieldValue, WaitlistFormValues, WaitlistRole } from "@/lib/waitlist-config";
 
-export type WaitlistStep = "role" | "auth" | "form" | "done" | "already";
+export type WaitlistStep = "role" | "form" | "done" | "already";
 
 interface WaitlistState {
   open: boolean;
@@ -12,8 +9,6 @@ interface WaitlistState {
   selectedRole: WaitlistRole | null;
   values: WaitlistFormValues;
   interest: number;
-  session: Session | null;
-  sessionLoaded: boolean;
   openWaitlist: () => void;
   closeWaitlist: () => void;
   setStep: (step: WaitlistStep) => void;
@@ -21,7 +16,7 @@ interface WaitlistState {
   setValue: (name: string, value: FieldValue) => void;
   setInterest: (n: number) => void;
   resetAfterSuccess: () => void;
-  /** role → auth (if needed) → form */
+  /** role → form */
   continueFromRole: () => void;
 }
 
@@ -34,21 +29,6 @@ export function WaitlistProvider({ children }: { children: React.ReactNode }) {
   // Single shared object: nothing is lost across steps or modal transitions.
   const [values, setValues] = useState<WaitlistFormValues>({});
   const [interest, setInterest] = useState(3);
-  const [session, setSession] = useState<Session | null>(null);
-  const [sessionLoaded, setSessionLoaded] = useState(false);
-
-  useEffect(() => {
-    const { data } = supabase.auth.onAuthStateChange((_event, next) => {
-      setSession(next);
-      setSessionLoaded(true);
-    });
-    supabase.auth.getSession().then(({ data: { session: current } }) => {
-      setSession(current);
-      setSessionLoaded(true);
-    });
-    return () => data.subscription.unsubscribe();
-  }, []);
-
   const setValue = useCallback((name: string, value: FieldValue) => {
     setValues((prev) => ({ ...prev, [name]: value }));
   }, []);
@@ -60,8 +40,6 @@ export function WaitlistProvider({ children }: { children: React.ReactNode }) {
       selectedRole,
       values,
       interest,
-      session,
-      sessionLoaded,
       openWaitlist: () => {
         setOpen(true);
         setStep((prev) => (prev === "done" || prev === "already" ? "role" : prev));
@@ -81,10 +59,10 @@ export function WaitlistProvider({ children }: { children: React.ReactNode }) {
       },
       continueFromRole: () => {
         if (!selectedRole) return;
-        setStep(session ? "form" : "auth");
+        setStep("form");
       },
     }),
-    [open, step, selectedRole, values, interest, session, sessionLoaded, setValue],
+    [open, step, selectedRole, values, interest, setValue],
   );
 
   return <WaitlistContext.Provider value={value}>{children}</WaitlistContext.Provider>;
