@@ -92,7 +92,7 @@ export function WaitlistFormStep() {
         </span>
         <div className="min-w-0">
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            Joining as a {label}
+            Joining as {/^[AEIOU]/i.test(label) ? "an" : "a"} {label}
           </p>
           <h2 className="mt-1 text-2xl font-semibold tracking-tight">Tell us a little about you</h2>
         </div>
