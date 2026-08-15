@@ -28,6 +28,7 @@ export type Database = {
           role_details: Json
           state: string
           updated_at: string
+          user_id: string | null
         }
         Insert: {
           additional_notes?: string | null
@@ -42,6 +43,7 @@ export type Database = {
           role_details?: Json
           state: string
           updated_at?: string
+          user_id?: string | null
         }
         Update: {
           additional_notes?: string | null
@@ -56,6 +58,7 @@ export type Database = {
           role_details?: Json
           state?: string
           updated_at?: string
+          user_id?: string | null
         }
         Relationships: []
       }
