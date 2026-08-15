@@ -167,12 +167,8 @@ function Hero() {
   return (
     <section id="home" className="relative isolate overflow-hidden">
       {/* Layered ambient depth — purely decorative, very low contrast */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(60%_100%_at_50%_0%,color-mix(in_oklab,var(--color-student)_12%,transparent),transparent_70%)]" />
-        <div className="float-slow absolute -left-24 top-24 h-72 w-72 rounded-full bg-student/10 blur-3xl" />
-        <div className="float-slower absolute -right-20 top-44 h-80 w-80 rounded-full bg-company/10 blur-3xl" />
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
-      </div>
+      <HeroBackdrop />
+
       <div className="mx-auto max-w-3xl px-4 py-24 text-center sm:py-32">
       <Reveal>
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
