@@ -112,7 +112,7 @@ export function BuiltForEveryone() {
           })}
         </div>
 
-        <div className="mt-10 rounded-3xl border border-border bg-card p-6 shadow-sm sm:p-10">
+        <div className="mt-10 rounded-3xl border border-border bg-card p-6 shadow-lg shadow-foreground/5 transition-shadow duration-300 hover:shadow-xl sm:p-10">
           <div className="flex items-start gap-4">
             <span
               className={cn(
@@ -136,7 +136,7 @@ export function BuiltForEveryone() {
             {content.points.map((point) => (
               <li
                 key={point}
-                className="flex items-center gap-3 rounded-xl bg-muted/60 px-4 py-3.5 text-sm sm:text-base"
+                className="flex items-center gap-3 rounded-xl bg-muted/60 px-4 py-3.5 text-sm transition-colors duration-200 hover:bg-muted sm:text-base"
               >
                 <Check className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
                 {point}

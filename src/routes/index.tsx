@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 
 import { BuiltForEveryone } from "@/components/BuiltForEveryone";
+import { Reveal } from "@/components/Reveal";
 import { Button } from "@/components/ui/button";
 import { JoinWaitlistButton } from "@/components/waitlist/JoinWaitlistButton";
 import { WaitlistDialog } from "@/components/waitlist/WaitlistDialog";
@@ -164,28 +165,40 @@ function SiteHeader() {
 function Hero() {
   return (
     <section id="home" className="mx-auto max-w-3xl px-4 py-24 text-center sm:py-32">
-      <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-        Coming soon
-      </p>
-      <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-6xl">
-        Where Skills Meet Opportunity.
-      </h1>
-      <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
-        SwapSkill connects students, startups, mentors, institutions and companies through skills,
-        collaboration and real-world opportunities.
-      </p>
-      <div className="mt-9 flex justify-center">
+      <Reveal>
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          Coming soon
+        </p>
+      </Reveal>
+      <Reveal delay={0.05}>
+        <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-6xl">
+          Where Skills Meet Opportunity.
+        </h1>
+      </Reveal>
+      <Reveal delay={0.1}>
+        <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
+          SwapSkill connects students, startups, mentors, institutions and companies through skills,
+          collaboration and real-world opportunities.
+        </p>
+      </Reveal>
+      <Reveal delay={0.15} className="mt-9 flex justify-center">
         <JoinWaitlistButton size="lg" className="h-13 rounded-full px-7 text-base font-semibold">
           Join the Waitlist
         </JoinWaitlistButton>
-      </div>
+      </Reveal>
 
-      <div className="mt-12">
+      <Reveal delay={0.2} className="mt-12">
         <p className="text-sm font-medium text-muted-foreground">A platform for</p>
         <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
           {ROLE_VISUALS.map(({ id, label, Icon, iconClass }) => (
-            <span key={id} className="inline-flex items-center gap-2">
-              <span className={cn("grid h-8 w-8 place-items-center rounded-lg", iconClass)} aria-hidden>
+            <span key={id} className="group inline-flex items-center gap-2">
+              <span
+                className={cn(
+                  "grid h-8 w-8 place-items-center rounded-lg shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105",
+                  iconClass,
+                )}
+                aria-hidden
+              >
                 <Icon className="h-4 w-4" />
               </span>
               <span className="text-sm font-bold tracking-tight">
@@ -198,7 +211,7 @@ function Hero() {
             </span>
           ))}
         </div>
-      </div>
+      </Reveal>
     </section>
   );
 }
@@ -221,10 +234,11 @@ function About() {
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2">
           {NEEDS.map(({ Icon, text }, index) => (
-            <div
+            <Reveal
               key={text}
+              delay={index * 0.06}
               className={cn(
-                "flex items-center gap-4 rounded-2xl border border-border bg-card p-5",
+                "flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg",
                 index === NEEDS.length - 1 && "sm:col-span-2 sm:max-w-[calc(50%-0.5rem)]",
               )}
             >
@@ -232,7 +246,7 @@ function About() {
                 <Icon className="h-5 w-5" aria-hidden />
               </span>
               <span className="min-w-0 font-medium">{text}</span>
-            </div>
+            </Reveal>
           ))}
         </div>
 
@@ -260,7 +274,7 @@ function HowItWorks() {
 
         <ol className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map(({ Icon, title, body }, index) => (
-            <li key={title}>
+            <Reveal as="li" key={title} delay={index * 0.08}>
               <div className="flex items-center gap-4">
                 <span className="text-4xl font-bold text-foreground/15">
                   {String(index + 1).padStart(2, "0")}
@@ -272,7 +286,7 @@ function HowItWorks() {
               </span>
               <h3 className="mt-5 text-lg font-bold tracking-tight">{title}</h3>
               <p className="mt-2 text-muted-foreground">{body}</p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>
@@ -298,7 +312,7 @@ function WhySwapSkill() {
           {VALUE_PILLS.map(({ Icon, label }) => (
             <span
               key={label}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium shadow-sm"
+              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
             >
               <Icon className="h-4 w-4 text-muted-foreground" aria-hidden />
               {label}
@@ -329,13 +343,14 @@ function WhoItsFor() {
         </p>
 
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {AUDIENCE.map((item) => {
+          {AUDIENCE.map((item, index) => {
             const visual = ROLE_VISUALS.find((r) => r.id === item.id)!;
             const { Icon, iconClass } = visual;
             return (
-              <div
+              <Reveal
                 key={item.id}
-                className="flex flex-col justify-between rounded-3xl border border-border bg-card p-7 shadow-sm transition-shadow hover:shadow-md"
+                delay={index * 0.06}
+                className="flex flex-col justify-between rounded-3xl border border-border bg-card p-7 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
               >
                 <span
                   className={cn("grid h-12 w-12 place-items-center rounded-2xl", iconClass)}
@@ -362,7 +377,7 @@ function WhoItsFor() {
                   {item.cta}
                   <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
                 </Button>
-              </div>
+              </Reveal>
             );
           })}
         </div>
@@ -375,7 +390,7 @@ function FinalCta() {
   return (
     <section className="border-t border-border py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="rounded-[2rem] bg-foreground px-6 py-20 text-center text-background sm:px-16">
+        <Reveal className="rounded-[2rem] bg-foreground px-6 py-20 text-center text-background shadow-2xl sm:px-16">
           <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-tight sm:text-5xl">
             Be among the first to experience SwapSkill.
           </h2>
@@ -400,7 +415,7 @@ function FinalCta() {
               </li>
             ))}
           </ul>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
