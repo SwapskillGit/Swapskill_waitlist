@@ -178,6 +178,26 @@ function Hero() {
           Join the Waitlist
         </JoinWaitlistButton>
       </div>
+
+      <div className="mt-12">
+        <p className="text-sm font-medium text-muted-foreground">A platform for</p>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+          {ROLE_VISUALS.map(({ id, label, Icon, iconClass }) => (
+            <span key={id} className="inline-flex items-center gap-2">
+              <span className={cn("grid h-8 w-8 place-items-center rounded-lg", iconClass)} aria-hidden>
+                <Icon className="h-4 w-4" />
+              </span>
+              <span className="text-sm font-bold tracking-tight">
+                {label === "Institution / TPO"
+                  ? "Institutions / TPOs"
+                  : label === "Company"
+                    ? "Companies"
+                    : `${label}s`}
+              </span>
+            </span>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
