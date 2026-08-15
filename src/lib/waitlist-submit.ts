@@ -71,6 +71,7 @@ export async function submitWaitlist(
   role: WaitlistRole,
   values: WaitlistFormValues,
   interest: number,
+  userId: string | null = null,
 ): Promise<void> {
   const roleDetails: Record<string, string | string[]> = {};
   for (const field of getRoleConfig(role).fields) {
@@ -82,6 +83,7 @@ export async function submitWaitlist(
   const notes = str(values["additional_notes"]);
 
   const { error } = await supabase.from("waitlist_submissions").insert({
+    user_id: userId,
     role,
     full_name: str(values["full_name"]),
     email: str(values["email"]).toLowerCase(),
