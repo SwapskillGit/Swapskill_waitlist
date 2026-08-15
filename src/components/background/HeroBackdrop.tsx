@@ -55,10 +55,10 @@ export function HeroBackdrop() {
       <div className="float-slower absolute -right-20 top-44 h-80 w-80 rounded-full bg-company/10 blur-3xl" />
 
       {/* Layer 2 — embedded brand wordmark */}
-      <span className="drift-x absolute left-1/2 top-[58%] hidden -translate-x-1/2 select-none whitespace-nowrap text-[22vw] font-bold leading-none tracking-tighter text-foreground/[0.035] md:block">
+      <span className="drift-x absolute left-1/2 top-[66%] hidden -translate-x-1/2 select-none whitespace-nowrap text-[22vw] font-bold leading-none tracking-tighter text-foreground/[0.02] md:block">
         SWAPSKILL
       </span>
-      <span className="drift-y absolute -left-16 top-[6%] hidden select-none text-[18rem] font-bold leading-none tracking-tighter text-foreground/[0.03] lg:block">
+      <span className="drift-y absolute -left-16 top-[6%] hidden select-none text-[18rem] font-bold leading-none tracking-tighter text-foreground/[0.022] lg:block">
         S
       </span>
 

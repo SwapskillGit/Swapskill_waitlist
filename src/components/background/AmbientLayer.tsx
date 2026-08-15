@@ -48,7 +48,7 @@ export function AmbientLayer({ variant = "left", className }: { variant?: Varian
       )}
 
       {/* faint grid texture in the perimeter */}
-      <div className="ambient-grid absolute inset-0 opacity-[0.5]" />
+      <div className="ambient-grid absolute inset-0 opacity-[0.35]" />
     </div>
   );
 }
