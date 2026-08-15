@@ -6,6 +6,8 @@
  * Adding a field here is enough for it to be collected and stored.
  */
 
+import { STATES, STATE_CITIES } from "./india-locations";
+
 export type WaitlistRole = "student" | "startup" | "mentor" | "institution" | "company";
 
 export type FieldType = "text" | "email" | "tel" | "textarea" | "select" | "multiselect" | "number";
@@ -18,6 +20,14 @@ export interface FieldConfig {
   required?: boolean;
   placeholder?: string;
   options?: string[];
+  /** helper text under the label */
+  help?: string;
+  /** field name this one depends on (e.g. city depends on state) */
+  dependsOn?: string;
+  /** options keyed by the value of `dependsOn` */
+  optionsBy?: Record<string, string[]>;
+  /** render across both grid columns */
+  full?: boolean;
 }
 
 export interface RoleConfig {
@@ -44,7 +54,8 @@ export const ROLES: RoleConfig[] = [
       },
       {
         name: "skills",
-        label: "Skills",
+        full: true,
+        label: "Skills you have",
         type: "multiselect",
         required: true,
         options: [
@@ -70,14 +81,15 @@ export const ROLES: RoleConfig[] = [
       { name: "startup_name", label: "Startup name", type: "text", required: true },
       {
         name: "startup_stage",
-        label: "Startup stage",
+        label: "Stage",
         type: "select",
         required: true,
         options: ["Idea", "Pre-seed", "Seed", "Series A", "Growth", "Bootstrapped"],
       },
       {
         name: "roles_needed",
-        label: "Roles needed",
+        full: true,
+        label: "Roles you want to fill",
         type: "multiselect",
         required: true,
         options: [
@@ -91,8 +103,15 @@ export const ROLES: RoleConfig[] = [
           "Finance",
         ],
       },
-      { name: "website_or_linkedin", label: "Website / LinkedIn", type: "text" },
-      { name: "startup_description", label: "Startup description", type: "textarea" },
+      { name: "website_or_linkedin", label: "Website / LinkedIn", type: "text", placeholder: "https://" },
+      {
+        name: "startup_description",
+        label: "Tell us about your startup",
+        type: "textarea",
+        full: true,
+        placeholder:
+          "What does your startup do? What problem are you solving \u2014 and if you've restarted before, what changed this time?",
+      },
     ],
   },
   {
@@ -102,6 +121,7 @@ export const ROLES: RoleConfig[] = [
     fields: [
       {
         name: "areas_of_expertise",
+        full: true,
         label: "Areas of expertise",
         type: "multiselect",
         required: true,
@@ -119,7 +139,7 @@ export const ROLES: RoleConfig[] = [
       { name: "years_of_experience", label: "Years of experience", type: "number", required: true },
       { name: "current_role", label: "Current role", type: "text", required: true },
       { name: "linkedin_profile", label: "LinkedIn profile", type: "text" },
-      { name: "company_or_firm", label: "Company / Firm", type: "text" },
+      { name: "company_or_firm", label: "Company / Firm (optional)", type: "text" },
     ],
   },
   {
@@ -130,13 +150,13 @@ export const ROLES: RoleConfig[] = [
       { name: "institution_name", label: "Institution name", type: "text", required: true },
       {
         name: "institution_role",
-        label: "Your role",
+        label: "Your role (TPO / Faculty)",
         type: "select",
         required: true,
         options: ["TPO", "Faculty", "Head of Department", "Administration", "Other"],
       },
       { name: "number_of_students", label: "Number of students", type: "number", required: true },
-      { name: "department", label: "Department", type: "text" },
+      { name: "department", label: "Department (optional)", type: "text" },
     ],
   },
   {
@@ -163,6 +183,7 @@ export const ROLES: RoleConfig[] = [
       },
       {
         name: "hiring_needs",
+        full: true,
         label: "Hiring / collaboration needs",
         type: "multiselect",
         required: true,
@@ -180,13 +201,39 @@ export const ROLES: RoleConfig[] = [
 ];
 
 export const COMMON_FIELDS: FieldConfig[] = [
-  { name: "full_name", label: "Full name", type: "text", required: true },
-  { name: "email", label: "Email", type: "email", required: true },
-  { name: "contact_number", label: "Contact number", type: "tel", required: true },
-  { name: "state", label: "State", type: "text", required: true },
-  { name: "city", label: "City", type: "text", required: true },
-  { name: "additional_notes", label: "Anything else you'd like to share?", type: "textarea" },
+  {
+    name: "full_name",
+    label: "Full name",
+    type: "text",
+    required: true,
+    placeholder: "Your full name",
+  },
+  { name: "email", label: "Email", type: "email", required: true, placeholder: "you@example.com" },
+  {
+    name: "contact_number",
+    label: "Contact number",
+    type: "tel",
+    required: true,
+    placeholder: "+91 98765 43210",
+  },
+  { name: "state", label: "State", type: "select", required: true, options: STATES },
+  {
+    name: "city",
+    label: "City",
+    type: "select",
+    required: true,
+    dependsOn: "state",
+    optionsBy: STATE_CITIES,
+  },
+  {
+    name: "additional_notes",
+    label: "Anything else you'd like us to know?",
+    type: "textarea",
+    full: true,
+    placeholder: "Optional — anything that helps us understand you better.",
+  },
 ];
+
 
 export const getRoleConfig = (role: WaitlistRole): RoleConfig =>
   ROLES.find((r) => r.id === role)!;

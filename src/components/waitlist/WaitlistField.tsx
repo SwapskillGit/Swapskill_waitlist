@@ -15,19 +15,28 @@ interface Props {
   field: FieldConfig;
   value: FieldValue | undefined;
   error?: string;
+  /** value of the field this one depends on (e.g. selected state for city) */
+  dependencyValue?: FieldValue | undefined;
   onChange: (value: FieldValue) => void;
 }
 
-export function WaitlistField({ field, value, error, onChange }: Props) {
+export function WaitlistField({ field, value, error, dependencyValue, onChange }: Props) {
   const id = `wl-${field.name}`;
   const describedBy = error ? `${id}-error` : undefined;
 
+  const dependencyKey = typeof dependencyValue === "string" ? dependencyValue : "";
+  const options = field.optionsBy
+    ? (field.optionsBy[dependencyKey] ?? [])
+    : (field.options ?? []);
+  const locked = !!field.dependsOn && !dependencyKey;
+
   return (
-    <div className="space-y-2">
-      <Label htmlFor={id}>
+    <div className={cn("space-y-2", field.full && "sm:col-span-2")}>
+      <Label htmlFor={id} className="text-sm font-medium">
         {field.label}
         {field.required ? <span className="text-destructive"> *</span> : null}
       </Label>
+      {field.help ? <p className="text-xs text-muted-foreground">{field.help}</p> : null}
 
       {field.type === "textarea" ? (
         <Textarea
@@ -37,18 +46,31 @@ export function WaitlistField({ field, value, error, onChange }: Props) {
           rows={4}
           aria-invalid={!!error}
           aria-describedby={describedBy}
+          className="rounded-xl"
           onChange={(e) => onChange(e.target.value)}
         />
       ) : field.type === "select" ? (
         <Select
           value={typeof value === "string" ? value : ""}
+          disabled={locked}
           onValueChange={onChange}
         >
-          <SelectTrigger id={id} aria-invalid={!!error} aria-describedby={describedBy}>
-            <SelectValue placeholder={`Select ${field.label.toLowerCase()}`} />
+          <SelectTrigger
+            id={id}
+            aria-invalid={!!error}
+            aria-describedby={describedBy}
+            className="h-11 rounded-xl"
+          >
+            <SelectValue
+              placeholder={
+                locked
+                  ? `Select ${field.dependsOn} first`
+                  : `Select ${field.label.replace(/ \(optional\)$/, "").toLowerCase()}`
+              }
+            />
           </SelectTrigger>
-          <SelectContent>
-            {field.options?.map((option) => (
+          <SelectContent className="max-h-72">
+            {options.map((option) => (
               <SelectItem key={option} value={option}>
                 {option}
               </SelectItem>
@@ -57,7 +79,7 @@ export function WaitlistField({ field, value, error, onChange }: Props) {
         </Select>
       ) : field.type === "multiselect" ? (
         <div className="flex flex-wrap gap-2" id={id} aria-describedby={describedBy}>
-          {field.options?.map((option) => {
+          {options.map((option) => {
             const selected = Array.isArray(value) && value.includes(option);
             return (
               <button
@@ -66,12 +88,10 @@ export function WaitlistField({ field, value, error, onChange }: Props) {
                 aria-pressed={selected}
                 onClick={() => {
                   const current = Array.isArray(value) ? value : [];
-                  onChange(
-                    selected ? current.filter((v) => v !== option) : [...current, option],
-                  );
+                  onChange(selected ? current.filter((v) => v !== option) : [...current, option]);
                 }}
                 className={cn(
-                  "rounded-full border px-3 py-1.5 text-sm transition-colors",
+                  "rounded-full border px-3.5 py-2 text-sm transition-colors",
                   selected
                     ? "border-primary bg-primary text-primary-foreground"
                     : "border-border bg-background text-muted-foreground hover:border-primary/50",
@@ -91,6 +111,7 @@ export function WaitlistField({ field, value, error, onChange }: Props) {
           placeholder={field.placeholder}
           aria-invalid={!!error}
           aria-describedby={describedBy}
+          className="h-11 rounded-xl"
           onChange={(e) => onChange(e.target.value)}
         />
       )}
