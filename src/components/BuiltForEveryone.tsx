@@ -77,7 +77,7 @@ export function BuiltForEveryone() {
   const { Icon } = visual;
 
   return (
-    <section id="built-for-everyone" className="border-t border-border bg-muted/30 py-24">
+    <section id="built-for-everyone" className="border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <h2 className="text-center text-3xl font-bold tracking-tight sm:text-5xl">
           Built differently for everyone.
@@ -99,10 +99,10 @@ export function BuiltForEveryone() {
                 aria-selected={isActive}
                 onClick={() => setActive(role.id)}
                 className={cn(
-                  "inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-5 py-2.5 text-sm font-medium transition-colors",
+                  "inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-5 py-2.5 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5",
                   isActive
-                    ? "border-foreground bg-foreground text-background"
-                    : "border-border bg-card text-foreground hover:bg-accent",
+                    ? "border-foreground bg-foreground text-background shadow-raised"
+                    : "border-border bg-card text-foreground shadow-soft hover:bg-accent hover:shadow-raised",
                 )}
               >
                 <RoleIcon className="h-4 w-4" aria-hidden />
@@ -112,11 +112,11 @@ export function BuiltForEveryone() {
           })}
         </div>
 
-        <div className="mt-10 rounded-3xl border border-border bg-card p-6 shadow-lg shadow-foreground/5 transition-shadow duration-300 hover:shadow-xl sm:p-10">
+        <div className="surface-sheen mt-10 rounded-3xl border border-border bg-card p-6 shadow-raised transition-shadow duration-300 hover:shadow-elevated sm:p-10">
           <div className="flex items-start gap-4">
             <span
               className={cn(
-                "grid h-12 w-12 shrink-0 place-items-center rounded-2xl",
+                "grid h-12 w-12 shrink-0 place-items-center rounded-2xl shadow-soft",
                 visual.iconClass,
               )}
             >
