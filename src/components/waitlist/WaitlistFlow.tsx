@@ -51,8 +51,18 @@ export function WaitlistFormStep() {
     setStatus("submitting");
     setErrorMessage("");
     try {
-      await submitWaitlist(selectedRole, values, interest, null);
-      setStep("done");
+      const result = await submitWaitlist(selectedRole, values, interest);
+      if (result.ok) {
+        setStep("done");
+        return;
+      }
+      if (result.duplicate) {
+        setStep("already");
+        return;
+      }
+      if (result.errors) setErrors(result.errors);
+      setErrorMessage(result.message ?? "We couldn't save your submission.");
+      setStatus("error");
     } catch (error) {
       setErrorMessage(error instanceof Error ? error.message : "Something went wrong.");
       setStatus("error");
@@ -60,6 +70,7 @@ export function WaitlistFormStep() {
       submitting.current = false;
     }
   };
+
 
   const renderField = (field: FieldConfig) => (
     <WaitlistField
