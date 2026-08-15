@@ -54,6 +54,7 @@ export const ROLES: RoleConfig[] = [
       },
       {
         name: "skills",
+        full: true,
         label: "Skills you have",
         type: "multiselect",
         required: true,
@@ -87,6 +88,7 @@ export const ROLES: RoleConfig[] = [
       },
       {
         name: "roles_needed",
+        full: true,
         label: "Roles you want to fill",
         type: "multiselect",
         required: true,
@@ -119,6 +121,7 @@ export const ROLES: RoleConfig[] = [
     fields: [
       {
         name: "areas_of_expertise",
+        full: true,
         label: "Areas of expertise",
         type: "multiselect",
         required: true,
@@ -180,6 +183,7 @@ export const ROLES: RoleConfig[] = [
       },
       {
         name: "hiring_needs",
+        full: true,
         label: "Hiring / collaboration needs",
         type: "multiselect",
         required: true,
