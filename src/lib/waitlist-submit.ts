@@ -72,7 +72,7 @@ export async function submitWaitlist(
   values: WaitlistFormValues,
   interest: number,
 ): Promise<void> {
-  const roleDetails: Record<string, unknown> = {};
+  const roleDetails: Record<string, string | string[]> = {};
   for (const field of getRoleConfig(role).fields) {
     const value = values[field.name];
     if (isEmpty(value)) continue;
