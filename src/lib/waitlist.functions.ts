@@ -74,7 +74,9 @@ export const submitWaitlistFn = createServerFn({ method: "POST" })
 
     const notes = str(values["additional_notes"]);
 
-    const { data: inserted, error } = await client
+    // No RETURNING clause: anonymous submitters intentionally have no SELECT
+    // policy on the table, so a representation read would fail the write.
+    const { error } = await client
       .from("waitlist_submissions")
       .insert({
         user_id: userId,
@@ -87,12 +89,10 @@ export const submitWaitlistFn = createServerFn({ method: "POST" })
         early_join_interest: interest,
         additional_notes: notes === "" ? null : notes,
         role_details: roleDetails,
-      })
-      .select("id")
-      .single();
+      });
 
-    if (error || !inserted) {
-      if (error?.code === "23505") {
+    if (error) {
+      if (error.code === "23505") {
         return {
           ok: false as const,
           duplicate: true as const,
@@ -107,5 +107,5 @@ export const submitWaitlistFn = createServerFn({ method: "POST" })
     }
 
     // Success is only reported once the database confirms the written row.
-    return { ok: true as const, id: inserted.id };
+    return { ok: true as const };
   });
