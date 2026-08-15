@@ -314,7 +314,7 @@ function WhoItsFor() {
             return (
               <div
                 key={item.id}
-                className="flex flex-col rounded-3xl border border-border bg-card p-7 shadow-sm transition-shadow hover:shadow-md"
+                className="flex flex-col justify-between rounded-3xl border border-border bg-card p-7 shadow-sm transition-shadow hover:shadow-md"
               >
                 <span
                   className={cn("grid h-12 w-12 place-items-center rounded-2xl", iconClass)}
@@ -332,7 +332,7 @@ function WhoItsFor() {
                 ) : null}
                 <Button
                   variant="outline"
-                  className="mt-auto h-12 w-full translate-y-6 rounded-full font-semibold"
+                  className="mt-8 h-12 w-full rounded-full font-semibold"
                   onClick={() => {
                     selectRole(item.id);
                     openWaitlist();

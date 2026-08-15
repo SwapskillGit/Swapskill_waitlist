@@ -43,8 +43,8 @@ export const ROLES: RoleConfig[] = [
     label: "Student",
     description: "Learn, swap skills and get discovered by startups.",
     fields: [
-      { name: "college", label: "College / University", type: "text", required: true },
-      { name: "course", label: "Course", type: "text", required: true },
+      { name: "college", label: "College / University", type: "text", required: true, placeholder: "e.g. XYZ College of Engineering" },
+      { name: "course", label: "Course", type: "text", required: true, placeholder: "e.g. B.Tech Computer Science" },
       {
         name: "graduation_year",
         label: "Graduation year",
@@ -78,7 +78,7 @@ export const ROLES: RoleConfig[] = [
     label: "Startup",
     description: "Find student talent and collaborators early.",
     fields: [
-      { name: "startup_name", label: "Startup name", type: "text", required: true },
+      { name: "startup_name", label: "Startup name", type: "text", required: true, placeholder: "e.g. Acme Labs" },
       {
         name: "startup_stage",
         label: "Stage",
@@ -103,7 +103,7 @@ export const ROLES: RoleConfig[] = [
           "Finance",
         ],
       },
-      { name: "website_or_linkedin", label: "Website / LinkedIn", type: "text", placeholder: "https://" },
+      { name: "website_or_linkedin", label: "Website / LinkedIn", type: "text", placeholder: "e.g. acmelabs.com" },
       {
         name: "startup_description",
         label: "Tell us about your startup",
@@ -137,9 +137,9 @@ export const ROLES: RoleConfig[] = [
         ],
       },
       { name: "years_of_experience", label: "Years of experience", type: "number", required: true },
-      { name: "current_role", label: "Current role", type: "text", required: true },
-      { name: "linkedin_profile", label: "LinkedIn profile", type: "text" },
-      { name: "company_or_firm", label: "Company / Firm (optional)", type: "text" },
+      { name: "current_role", label: "Current role", type: "text", required: true, placeholder: "e.g. Senior PM at Acme" },
+      { name: "linkedin_profile", label: "LinkedIn profile", type: "text", placeholder: "linkedin.com/in/you" },
+      { name: "company_or_firm", label: "Company / Firm (optional)", type: "text", placeholder: "e.g. Acme Corp" },
     ],
   },
   {
@@ -147,7 +147,7 @@ export const ROLES: RoleConfig[] = [
     label: "Institution / TPO",
     description: "Bring SwapSkill to your campus.",
     fields: [
-      { name: "institution_name", label: "Institution name", type: "text", required: true },
+      { name: "institution_name", label: "Institution name", type: "text", required: true, placeholder: "e.g. XYZ College of Engineering" },
       {
         name: "institution_role",
         label: "Your role (TPO / Faculty)",
@@ -156,7 +156,7 @@ export const ROLES: RoleConfig[] = [
         options: ["TPO", "Faculty", "Head of Department", "Administration", "Other"],
       },
       { name: "number_of_students", label: "Number of students", type: "number", required: true },
-      { name: "department", label: "Department (optional)", type: "text" },
+      { name: "department", label: "Department (optional)", type: "text", placeholder: "e.g. Computer Science" },
     ],
   },
   {
@@ -164,7 +164,7 @@ export const ROLES: RoleConfig[] = [
     label: "Company",
     description: "Hire and collaborate with vetted talent.",
     fields: [
-      { name: "company_name", label: "Company name", type: "text", required: true },
+      { name: "company_name", label: "Company name", type: "text", required: true, placeholder: "e.g. Acme Corp" },
       {
         name: "industry",
         label: "Industry",
@@ -206,7 +206,7 @@ export const COMMON_FIELDS: FieldConfig[] = [
     label: "Full name",
     type: "text",
     required: true,
-    placeholder: "Your full name",
+    placeholder: "e.g. Aditi Sharma",
   },
   { name: "email", label: "Email", type: "email", required: true, placeholder: "you@example.com" },
   {
@@ -214,7 +214,7 @@ export const COMMON_FIELDS: FieldConfig[] = [
     label: "Contact number",
     type: "tel",
     required: true,
-    placeholder: "+91 98765 43210",
+    placeholder: "e.g. +91 98765 43210",
   },
   { name: "state", label: "State", type: "select", required: true, options: STATES },
   {
@@ -230,7 +230,7 @@ export const COMMON_FIELDS: FieldConfig[] = [
     label: "Anything else you'd like us to know?",
     type: "textarea",
     full: true,
-    placeholder: "Optional — anything that helps us understand you better.",
+    placeholder: "Questions, context, or what you're hoping to get from SwapSkill...",
   },
 ];
 
