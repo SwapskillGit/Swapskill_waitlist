@@ -16,6 +16,7 @@ import {
   Wrench,
 } from "lucide-react";
 
+import { BuiltForEveryone } from "@/components/BuiltForEveryone";
 import { Button } from "@/components/ui/button";
 import { JoinWaitlistButton } from "@/components/waitlist/JoinWaitlistButton";
 import { WaitlistDialog } from "@/components/waitlist/WaitlistDialog";
@@ -425,7 +426,9 @@ function Index() {
         <About />
         <HowItWorks />
         <WhySwapSkill />
+        <BuiltForEveryone />
         <WhoItsFor />
+
         <FinalCta />
       </main>
       <SiteFooter />
