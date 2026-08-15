@@ -18,6 +18,7 @@ import {
 
 import { BuiltForEveryone } from "@/components/BuiltForEveryone";
 import { Reveal } from "@/components/Reveal";
+import { TiltCard } from "@/components/TiltCard";
 import { Button } from "@/components/ui/button";
 import { JoinWaitlistButton } from "@/components/waitlist/JoinWaitlistButton";
 import { WaitlistDialog } from "@/components/waitlist/WaitlistDialog";
@@ -164,7 +165,15 @@ function SiteHeader() {
 
 function Hero() {
   return (
-    <section id="home" className="mx-auto max-w-3xl px-4 py-24 text-center sm:py-32">
+    <section id="home" className="relative isolate overflow-hidden">
+      {/* Layered ambient depth — purely decorative, very low contrast */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-x-0 top-0 h-[420px] bg-[radial-gradient(60%_100%_at_50%_0%,color-mix(in_oklab,var(--color-student)_12%,transparent),transparent_70%)]" />
+        <div className="float-slow absolute -left-24 top-24 h-72 w-72 rounded-full bg-student/10 blur-3xl" />
+        <div className="float-slower absolute -right-20 top-44 h-80 w-80 rounded-full bg-company/10 blur-3xl" />
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-background" />
+      </div>
+      <div className="mx-auto max-w-3xl px-4 py-24 text-center sm:py-32">
       <Reveal>
         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           Coming soon
@@ -182,7 +191,10 @@ function Hero() {
         </p>
       </Reveal>
       <Reveal delay={0.15} className="mt-9 flex justify-center">
-        <JoinWaitlistButton size="lg" className="h-13 rounded-full px-7 text-base font-semibold">
+        <JoinWaitlistButton
+          size="lg"
+          className="h-13 rounded-full px-7 text-base font-semibold shadow-raised transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevated active:translate-y-0"
+        >
           Join the Waitlist
         </JoinWaitlistButton>
       </Reveal>
@@ -212,13 +224,14 @@ function Hero() {
           ))}
         </div>
       </Reveal>
+      </div>
     </section>
   );
 }
 
 function About() {
   return (
-    <section id="about" className="border-t border-border py-24">
+    <section id="about" className="border-t border-border bg-gradient-to-b from-background to-muted/20 py-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           What is SwapSkill?
@@ -234,19 +247,21 @@ function About() {
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2">
           {NEEDS.map(({ Icon, text }, index) => (
-            <Reveal
+            <TiltCard
               key={text}
               delay={index * 0.06}
+              intensity={4}
+              lift={5}
               className={cn(
-                "flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg",
+                "group surface-sheen flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-soft transition-shadow duration-300 hover:shadow-raised",
                 index === NEEDS.length - 1 && "sm:col-span-2 sm:max-w-[calc(50%-0.5rem)]",
               )}
             >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-foreground">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
                 <Icon className="h-5 w-5" aria-hidden />
               </span>
               <span className="min-w-0 font-medium">{text}</span>
-            </Reveal>
+            </TiltCard>
           ))}
         </div>
 
@@ -260,7 +275,7 @@ function About() {
 
 function HowItWorks() {
   return (
-    <section id="how-it-works" className="border-t border-border bg-muted/30 py-24">
+    <section id="how-it-works" className="border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           How it works
@@ -274,14 +289,14 @@ function HowItWorks() {
 
         <ol className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map(({ Icon, title, body }, index) => (
-            <Reveal as="li" key={title} delay={index * 0.08}>
+            <Reveal as="li" key={title} delay={index * 0.1} className="group">
               <div className="flex items-center gap-4">
                 <span className="text-4xl font-bold text-foreground/15">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="hidden h-px flex-1 bg-border lg:block" />
               </div>
-              <span className="mt-5 grid h-11 w-11 place-items-center rounded-xl bg-background text-foreground shadow-sm">
+              <span className="mt-5 grid h-11 w-11 place-items-center rounded-xl bg-background text-foreground shadow-soft transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-raised">
                 <Icon className="h-5 w-5" aria-hidden />
               </span>
               <h3 className="mt-5 text-lg font-bold tracking-tight">{title}</h3>
@@ -312,9 +327,12 @@ function WhySwapSkill() {
           {VALUE_PILLS.map(({ Icon, label }) => (
             <span
               key={label}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md"
+              className="group inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-raised"
             >
-              <Icon className="h-4 w-4 text-muted-foreground" aria-hidden />
+              <Icon
+                className="h-4 w-4 text-muted-foreground transition-transform duration-300 group-hover:scale-110 group-hover:text-foreground"
+                aria-hidden
+              />
               {label}
             </span>
           ))}
@@ -330,7 +348,7 @@ function WhoItsFor() {
   const { openWaitlist, selectRole } = useWaitlist();
 
   return (
-    <section id="who-its-for" className="border-t border-border bg-muted/30 py-24">
+    <section id="who-its-for" className="border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           Who it's for
@@ -347,13 +365,18 @@ function WhoItsFor() {
             const visual = ROLE_VISUALS.find((r) => r.id === item.id)!;
             const { Icon, iconClass } = visual;
             return (
-              <Reveal
+              <TiltCard
                 key={item.id}
-                delay={index * 0.06}
-                className="flex flex-col justify-between rounded-3xl border border-border bg-card p-7 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+                delay={index * 0.07}
+                intensity={5}
+                lift={8}
+                className="group surface-sheen flex flex-col justify-between rounded-3xl border border-border bg-card p-7 shadow-soft transition-shadow duration-300 hover:shadow-elevated"
               >
                 <span
-                  className={cn("grid h-12 w-12 place-items-center rounded-2xl", iconClass)}
+                  className={cn(
+                    "grid h-12 w-12 place-items-center rounded-2xl shadow-soft transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105",
+                    iconClass,
+                  )}
                   aria-hidden
                 >
                   <Icon className="h-6 w-6" />
@@ -368,7 +391,7 @@ function WhoItsFor() {
                 ) : null}
                 <Button
                   variant="outline"
-                  className="mt-8 h-12 w-full rounded-full font-semibold"
+                  className="mt-8 h-12 w-full rounded-full font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft"
                   onClick={() => {
                     selectRole(item.id);
                     openWaitlist();
@@ -377,7 +400,7 @@ function WhoItsFor() {
                   {item.cta}
                   <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
                 </Button>
-              </Reveal>
+              </TiltCard>
             );
           })}
         </div>
@@ -390,7 +413,11 @@ function FinalCta() {
   return (
     <section className="border-t border-border py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="rounded-[2rem] bg-foreground px-6 py-20 text-center text-background shadow-2xl sm:px-16">
+        <Reveal className="relative isolate overflow-hidden rounded-[2rem] bg-foreground px-6 py-20 text-center text-background shadow-elevated sm:px-16">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_90%_at_50%_0%,color-mix(in_oklab,var(--color-background)_14%,transparent),transparent_70%)]"
+          />
           <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-tight sm:text-5xl">
             Be among the first to experience SwapSkill.
           </h2>
@@ -402,7 +429,7 @@ function FinalCta() {
             <JoinWaitlistButton
               size="lg"
               variant="secondary"
-              className="h-13 rounded-full bg-background px-7 text-base font-semibold text-foreground hover:bg-background/90"
+              className="h-13 rounded-full bg-background px-7 text-base font-semibold text-foreground shadow-raised transition-all duration-300 hover:-translate-y-0.5 hover:bg-background/90"
             >
               Join the Waitlist
             </JoinWaitlistButton>
