@@ -25,7 +25,7 @@ function NetworkSvg({ mirrored = false }: { mirrored?: boolean }) {
       className="h-full w-full text-foreground"
       style={mirrored ? { transform: "scaleX(-1)" } : undefined}
     >
-      <g className="opacity-[0.16]" stroke="currentColor" strokeWidth="1">
+      <g className="opacity-[0.32]" stroke="currentColor" strokeWidth="1">
         <path d="M36 66 C 96 96, 108 150, 62 196" />
         <path d="M62 196 C 20 244, 52 300, 128 316" />
         <path d="M36 66 C 130 74, 176 128, 152 190" />
@@ -33,14 +33,14 @@ function NetworkSvg({ mirrored = false }: { mirrored?: boolean }) {
         <path d="M152 190 C 196 226, 200 300, 168 366" />
       </g>
       <g fill="currentColor">
-        <circle cx="36" cy="66" r="4" className="node-pulse opacity-25" />
-        <circle cx="62" cy="196" r="6" className="node-pulse opacity-20" style={{ animationDelay: "-3s" }} />
-        <circle cx="152" cy="190" r="5" className="node-pulse opacity-25" style={{ animationDelay: "-6s" }} />
-        <circle cx="128" cy="316" r="4" className="node-pulse opacity-20" style={{ animationDelay: "-9s" }} />
-        <circle cx="168" cy="366" r="3" className="node-pulse opacity-25" style={{ animationDelay: "-12s" }} />
-        <circle cx="100" cy="120" r="1.6" className="opacity-25" />
-        <circle cx="188" cy="260" r="1.6" className="opacity-20" />
-        <circle cx="24" cy="292" r="1.6" className="opacity-20" />
+        <circle cx="36" cy="66" r="4" className="node-pulse opacity-45" />
+        <circle cx="62" cy="196" r="6" className="node-pulse opacity-40" style={{ animationDelay: "-3s" }} />
+        <circle cx="152" cy="190" r="5" className="node-pulse opacity-45" style={{ animationDelay: "-6s" }} />
+        <circle cx="128" cy="316" r="4" className="node-pulse opacity-40" style={{ animationDelay: "-9s" }} />
+        <circle cx="168" cy="366" r="3" className="node-pulse opacity-45" style={{ animationDelay: "-12s" }} />
+        <circle cx="100" cy="120" r="1.6" className="opacity-45" />
+        <circle cx="188" cy="260" r="1.6" className="opacity-40" />
+        <circle cx="24" cy="292" r="1.6" className="opacity-40" />
       </g>
     </svg>
   );
@@ -51,34 +51,34 @@ export function HeroBackdrop() {
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       {/* Layer 1 — ambient light */}
       <div className="absolute inset-x-0 top-0 h-[460px] bg-[radial-gradient(60%_100%_at_50%_0%,color-mix(in_oklab,var(--color-student)_12%,transparent),transparent_70%)]" />
-      <div className="float-slow absolute -left-24 top-24 h-72 w-72 rounded-full bg-student/10 blur-3xl" />
-      <div className="float-slower absolute -right-20 top-44 h-80 w-80 rounded-full bg-company/10 blur-3xl" />
+      <div className="float-slow absolute -left-24 top-24 h-72 w-72 rounded-full bg-student/[0.16] blur-3xl" />
+      <div className="float-slower absolute -right-20 top-44 h-80 w-80 rounded-full bg-company/[0.16] blur-3xl" />
 
       {/* Layer 2 — embedded brand wordmark */}
-      <span className="drift-x absolute left-1/2 top-[66%] hidden -translate-x-1/2 select-none whitespace-nowrap text-[22vw] font-bold leading-none tracking-tighter text-foreground/[0.02] md:block">
+      <span className="drift-x absolute left-1/2 top-[66%] hidden -translate-x-1/2 select-none whitespace-nowrap text-[22vw] font-bold leading-none tracking-tighter text-foreground/[0.04] md:block">
         SWAPSKILL
       </span>
-      <span className="drift-y absolute -left-16 top-[6%] hidden select-none text-[18rem] font-bold leading-none tracking-tighter text-foreground/[0.022] lg:block">
+      <span className="drift-y absolute -left-16 top-[6%] hidden select-none text-[18rem] font-bold leading-none tracking-tighter text-foreground/[0.045] md:block">
         S
       </span>
 
       {/* Layer 2b — glass discs */}
-      <div className="drift-y absolute left-[6%] top-[30%] hidden h-40 w-40 rounded-full border border-border/60 bg-card/30 backdrop-blur-sm lg:block" />
+      <div className="drift-y absolute left-[6%] top-[30%] hidden h-40 w-40 rounded-full border border-border/60 bg-card/30 backdrop-blur-sm md:block" />
       <div
-        className="drift-x absolute right-[7%] top-[16%] hidden h-28 w-28 rounded-full border border-border/60 bg-card/30 backdrop-blur-sm lg:block"
+        className="drift-x absolute right-[7%] top-[16%] hidden h-28 w-28 rounded-full border border-border/60 bg-card/30 backdrop-blur-sm md:block"
         style={{ animationDelay: "-7s" }}
       />
       <div
-        className="drift-y absolute right-[12%] bottom-[12%] hidden h-20 w-20 rotate-12 rounded-3xl border border-border/60 bg-card/25 backdrop-blur-sm lg:block"
+        className="drift-y absolute right-[12%] bottom-[12%] hidden h-20 w-20 rotate-12 rounded-3xl border border-border/60 bg-card/25 backdrop-blur-sm md:block"
         style={{ animationDelay: "-11s" }}
       />
 
       {/* Layer 2c — skill network, side space only */}
-      <div className="drift-y absolute left-0 top-[8%] hidden h-[80%] w-[230px] md:block">
+      <div className="drift-y absolute left-0 top-[8%] hidden h-[80%] w-[15vw] min-w-[190px] md:block">
         <NetworkSvg />
       </div>
       <div
-        className="drift-x absolute right-0 top-[12%] hidden h-[78%] w-[230px] md:block"
+        className="drift-x absolute right-0 top-[12%] hidden h-[78%] w-[15vw] min-w-[190px] md:block"
         style={{ animationDelay: "-8s" }}
       >
         <NetworkSvg mirrored />
@@ -88,7 +88,7 @@ export function HeroBackdrop() {
       {LEFT_LABELS.map((l) => (
         <span
           key={l.text}
-          className={`drift-y absolute hidden select-none font-semibold uppercase tracking-[0.28em] text-foreground/[0.14] lg:block ${l.size}`}
+          className={`drift-y absolute hidden select-none font-semibold uppercase tracking-[0.28em] text-foreground/[0.26] md:block ${l.size}`}
           style={{ top: l.top, left: l.left, animationDelay: l.delay }}
         >
           {l.text}
@@ -97,7 +97,7 @@ export function HeroBackdrop() {
       {RIGHT_LABELS.map((l) => (
         <span
           key={l.text}
-          className={`drift-x absolute hidden select-none font-semibold uppercase tracking-[0.28em] text-foreground/[0.14] lg:block ${l.size}`}
+          className={`drift-x absolute hidden select-none font-semibold uppercase tracking-[0.28em] text-foreground/[0.26] md:block ${l.size}`}
           style={{ top: l.top, right: l.right, animationDelay: l.delay }}
         >
           {l.text}
