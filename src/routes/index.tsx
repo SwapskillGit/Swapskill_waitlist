@@ -146,11 +146,8 @@ const AUDIENCE = [
 
 function Logo() {
   return (
-    <span className="flex items-center gap-2.5">
-      <span className="grid h-8 w-8 place-items-center rounded-lg bg-student-soft text-student">
-        <span className="text-sm font-bold">S</span>
-      </span>
-      <span className="text-lg font-bold tracking-tight">SwapSkill</span>
+    <span className="flex items-center">
+      <span className="text-lg font-bold tracking-tight sm:text-xl">SwapSkill</span>
     </span>
   );
 }
