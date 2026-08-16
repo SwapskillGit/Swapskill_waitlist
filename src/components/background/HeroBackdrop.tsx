@@ -40,7 +40,7 @@ const LEFT_NODES: Node[] = [
     color: "var(--color-student)",
     at: 0.5,
     size: 62,
-    title: "Students",
+    title: "STUDENTS",
     lines: ["Gain real work", "experience, proof", "and a stronger future."],
   },
   {
@@ -52,7 +52,7 @@ const LEFT_NODES: Node[] = [
     color: "var(--color-startup)",
     at: 3.6,
     size: 58,
-    title: "Startups",
+    title: "STARTUPS",
     lines: ["Build with", "talented students."],
   },
   {
@@ -64,7 +64,7 @@ const LEFT_NODES: Node[] = [
     color: "var(--color-mentor)",
     at: 6.4,
     size: 56,
-    title: "Mentors",
+    title: "MENTORS",
     lines: ["Guiding paths.", "Inspiring growth.", "Creating impact."],
   },
 ];
@@ -79,7 +79,7 @@ const RIGHT_NODES: Node[] = [
     color: "var(--color-institution)",
     at: 1.3,
     size: 58,
-    title: "Companies",
+    title: "COMPANIES",
     lines: ["Discover talent.", "Collaborate.", "Drive innovation."],
   },
   {
@@ -91,7 +91,7 @@ const RIGHT_NODES: Node[] = [
     color: "var(--color-student)",
     at: 4.2,
     size: 62,
-    title: "Institutions / TPOs",
+    title: "INSTITUTIONS / TPOs",
     lines: ["Empower students.", "Enhance employability.", "Build strong connections."],
   },
 ];
@@ -136,7 +136,7 @@ function Arc({ path, nodes }: { path: string; nodes: Node[] }) {
           </span>
           <div className="-ml-[calc(var(--node-half))] whitespace-nowrap pt-1" style={{ ["--node-half" as string]: `${n.size / 2}px` }}>
             <p
-              className="text-[13px] font-bold uppercase tracking-[0.08em]"
+              className="text-[13px] font-bold tracking-[0.08em]"
               style={{ color: n.color }}
             >
               {n.title}
