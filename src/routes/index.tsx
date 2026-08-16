@@ -6,8 +6,11 @@ import {
   CheckCircle2,
   GraduationCap,
   Handshake,
+  Instagram,
   Landmark,
   Link2,
+  Mail,
+  Phone,
   Rocket,
   Sparkles,
   Target,
@@ -472,9 +475,44 @@ function FinalCta() {
 function SiteFooter() {
   return (
     <footer className="border-t border-border py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm text-muted-foreground sm:flex-row sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6">
         <Logo />
-        <p>© {new Date().getFullYear()} SwapSkill. All rights reserved.</p>
+        <div className="flex flex-col items-center gap-3 text-sm text-muted-foreground sm:flex-row sm:items-center sm:gap-6">
+          <a
+            href="mailto:swapskillss@gmail.com"
+            className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+          >
+            <Mail className="size-4" />
+            <span>swapskillss@gmail.com</span>
+          </a>
+          <div className="flex items-center gap-3">
+            <a
+              href="tel:+918767327311"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+            >
+              <Phone className="size-4" />
+              <span>+91 8767327311</span>
+            </a>
+            <span className="hidden text-border sm:inline">·</span>
+            <a
+              href="tel:+917875542000"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground"
+            >
+              <Phone className="size-4" />
+              <span>+91 7875542000</span>
+            </a>
+          </div>
+          <a
+            href="https://www.instagram.com/swapskill.in"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="SwapSkill on Instagram"
+            className="inline-flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <Instagram className="size-4" />
+          </a>
+        </div>
+        <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} SwapSkill. All rights reserved.</p>
       </div>
     </footer>
   );
