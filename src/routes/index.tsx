@@ -27,25 +27,38 @@ import { JoinWaitlistButton } from "@/components/waitlist/JoinWaitlistButton";
 import { WaitlistDialog } from "@/components/waitlist/WaitlistDialog";
 import { ROLE_VISUALS } from "@/components/waitlist/role-visuals";
 import { WaitlistProvider, useWaitlist } from "@/components/waitlist/waitlist-context";
+import { OG_IMAGE_URL, SITE_DESCRIPTION, SITE_TITLE, siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SwapSkill — Skills. Collaboration. Opportunity." },
-      {
-        name: "description",
-        content:
-          "SwapSkill connects students, startups, mentors, institutions and companies to exchange skills, collaborate on projects and create real opportunities. Join the waitlist.",
-      },
-      { property: "og:title", content: "SwapSkill — Skills. Collaboration. Opportunity." },
-      {
-        property: "og:description",
-        content:
-          "Join the SwapSkill waitlist as a student, startup, mentor, institution or company and get early access.",
-      },
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
+      { property: "og:title", content: SITE_TITLE },
+      { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: siteUrl("/") },
+      { property: "og:image", content: OG_IMAGE_URL },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SITE_TITLE },
+      { name: "twitter:description", content: SITE_DESCRIPTION },
+      { name: "twitter:image", content: OG_IMAGE_URL },
+    ],
+    links: [{ rel: "canonical", href: siteUrl("/") }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "SwapSkill",
+          description: SITE_DESCRIPTION,
+          url: siteUrl("/"),
+        }),
+      },
     ],
   }),
   component: Index,

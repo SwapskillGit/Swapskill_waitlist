@@ -1,0 +1,1 @@
+DELETE FROM public.waitlist_submissions WHERE email = 'zz.audit.probe@qa-internal.test';
