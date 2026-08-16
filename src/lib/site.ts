@@ -7,7 +7,7 @@
  * og:image are emitted as root-relative paths, which crawlers resolve against
  * whatever origin serves the page.
  */
-export const SITE_URL = ""; // TODO: set to the production domain once configured
+export const SITE_URL: string = ""; // TODO: set to the production domain once configured
 
 export const SITE_NAME = "SwapSkill";
 export const SITE_TITLE = "SwapSkill — Where Skills Meet Opportunity";
