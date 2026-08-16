@@ -270,6 +270,18 @@
     animation: node-ping 9s ease-in-out infinite;
   }
 
+  /* Colored glow ring around the node, synced to the travelling point */
+  .node-highlight-ring {
+    box-shadow: 0 1px 2px color-mix(in oklab, var(--color-foreground) 6%, transparent);
+    animation: node-highlight-ring 9s ease-in-out infinite;
+  }
+
+  /* Icon scales up briefly when the travelling point reaches it */
+  .node-highlight-scale {
+    animation: node-highlight-scale 9s ease-in-out infinite;
+    transform-origin: center;
+  }
+
 
   .ambient-grid {
     background-image:
