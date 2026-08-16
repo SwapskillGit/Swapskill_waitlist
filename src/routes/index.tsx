@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import logoMark from "@/assets/swapskill-mark.png.asset.json";
 import {
   ArrowRight,
   Building2,
@@ -146,7 +147,14 @@ const AUDIENCE = [
 
 function Logo() {
   return (
-    <span className="flex items-center">
+    <span className="flex items-center gap-2">
+      <img
+        src={logoMark.url}
+        alt="SwapSkill logo"
+        className="h-7 w-auto sm:h-8"
+        width={40}
+        height={30}
+      />
       <span className="text-lg font-bold tracking-tight sm:text-xl">SwapSkill</span>
     </span>
   );
