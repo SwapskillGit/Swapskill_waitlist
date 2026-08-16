@@ -1,0 +1,496 @@
+import { createFileRoute } from "@tanstack/react-router";
+import {
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  GraduationCap,
+  Handshake,
+  Landmark,
+  Link2,
+  Rocket,
+  Sparkles,
+  Target,
+  TrendingUp,
+  UserPlus,
+  Users,
+  Wrench,
+} from "lucide-react";
+
+import { AmbientLayer } from "@/components/background/AmbientLayer";
+import { HeroBackdrop } from "@/components/background/HeroBackdrop";
+import { BuiltForEveryone } from "@/components/BuiltForEveryone";
+
+import { Reveal } from "@/components/Reveal";
+import { TiltCard } from "@/components/TiltCard";
+import { Button } from "@/components/ui/button";
+import { JoinWaitlistButton } from "@/components/waitlist/JoinWaitlistButton";
+import { WaitlistDialog } from "@/components/waitlist/WaitlistDialog";
+import { ROLE_VISUALS } from "@/components/waitlist/role-visuals";
+import { WaitlistProvider, useWaitlist } from "@/components/waitlist/waitlist-context";
+import { OG_IMAGE_URL, SITE_DESCRIPTION, SITE_TITLE, siteUrl } from "@/lib/site";
+import { cn } from "@/lib/utils";
+
+export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: SITE_TITLE },
+      { name: "description", content: SITE_DESCRIPTION },
+      { property: "og:title", content: SITE_TITLE },
+      { property: "og:description", content: SITE_DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: siteUrl("/") },
+      { property: "og:image", content: OG_IMAGE_URL },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: SITE_TITLE },
+      { name: "twitter:description", content: SITE_DESCRIPTION },
+      { name: "twitter:image", content: OG_IMAGE_URL },
+    ],
+    links: [{ rel: "canonical", href: siteUrl("/") }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "SwapSkill",
+          description: SITE_DESCRIPTION,
+          url: siteUrl("/"),
+        }),
+      },
+    ],
+  }),
+  component: Index,
+});
+
+const NAV_LINKS = [
+  { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#how-it-works", label: "How It Works" },
+  { href: "#who-its-for", label: "Who It's For" },
+];
+
+const NEEDS = [
+  { Icon: GraduationCap, text: "Students need experience." },
+  { Icon: Rocket, text: "Startups need skilled people." },
+  { Icon: Building2, text: "Companies need emerging talent." },
+  { Icon: Users, text: "Mentors want to guide talent." },
+  { Icon: Landmark, text: "Institutions want stronger industry exposure." },
+];
+
+const STEPS = [
+  {
+    Icon: UserPlus,
+    title: "Join SwapSkill",
+    body: "Sign up and tell us which role fits you best.",
+  },
+  {
+    Icon: Sparkles,
+    title: "Create / Showcase Your Skills",
+    body: "Set up your profile and highlight what you bring to the table.",
+  },
+  {
+    Icon: Handshake,
+    title: "Connect & Collaborate",
+    body: "Get matched with the right people, teams and opportunities.",
+  },
+  {
+    Icon: TrendingUp,
+    title: "Build Experience & Opportunities",
+    body: "Turn collaboration into real experience, growth and outcomes.",
+  },
+];
+
+const VALUE_PILLS = [
+  { Icon: Wrench, label: "Skills" },
+  { Icon: Sparkles, label: "Real-world experience" },
+  { Icon: Users, label: "Collaboration" },
+  { Icon: Link2, label: "Connections" },
+  { Icon: Target, label: "Opportunities" },
+];
+
+const AUDIENCE = [
+  {
+    id: "student" as const,
+    title: "Students",
+    body: "Learn, collaborate and gain real-world experience by applying your skills to meaningful opportunities.",
+    cta: "Explore as Student",
+    badge: "Verified Proof of Work Certificate",
+  },
+  {
+    id: "startup" as const,
+    title: "Startups",
+    body: "Find skilled students and emerging talent to collaborate on projects, solve problems and build your team.",
+    cta: "Explore as Startup",
+  },
+  {
+    id: "mentor" as const,
+    title: "Mentors",
+    body: "Share your experience, guide emerging talent and contribute to meaningful skill development.",
+    cta: "Explore as Mentor",
+  },
+  {
+    id: "institution" as const,
+    title: "Institutions / TPOs",
+    body: "Help students build industry-ready skills, gain practical exposure and connect with opportunities beyond the classroom.",
+    cta: "Explore as Institution / TPO",
+  },
+  {
+    id: "company" as const,
+    title: "Companies",
+    body: "Discover emerging talent, collaborate with skilled individuals and build stronger future talent pipelines.",
+    cta: "Explore as Company",
+  },
+];
+
+function Logo() {
+  return (
+    <span className="flex items-center gap-2.5">
+      <span className="grid h-8 w-8 place-items-center rounded-lg bg-student-soft text-student">
+        <span className="text-sm font-bold">S</span>
+      </span>
+      <span className="text-lg font-bold tracking-tight">SwapSkill</span>
+    </span>
+  );
+}
+
+function SiteHeader() {
+  return (
+    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
+      <nav className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3.5 sm:px-6 lg:grid-cols-3">
+        <Logo />
+        <div className="hidden items-center justify-center gap-1 lg:flex">
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+        <div className="flex justify-end">
+          <JoinWaitlistButton className="h-11 rounded-full px-5 text-sm font-semibold shadow-sm" />
+        </div>
+      </nav>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section id="home" className="relative isolate overflow-hidden">
+      {/* Layered ambient depth — purely decorative, very low contrast */}
+      <HeroBackdrop />
+
+      <div className="mx-auto max-w-3xl px-4 py-24 text-center sm:py-32">
+      <Reveal>
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          Coming soon
+        </p>
+      </Reveal>
+      <Reveal delay={0.05}>
+        <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-6xl">
+          Where Skills Meet Opportunity.
+        </h1>
+      </Reveal>
+      <Reveal delay={0.1}>
+        <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
+          SwapSkill connects students, startups, mentors, institutions and companies through skills,
+          collaboration and real-world opportunities.
+        </p>
+      </Reveal>
+      <Reveal delay={0.15} className="mt-9 flex justify-center">
+        <JoinWaitlistButton
+          size="lg"
+          className="h-13 rounded-full px-7 text-base font-semibold shadow-raised transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevated active:translate-y-0"
+        >
+          Join the Waitlist
+        </JoinWaitlistButton>
+      </Reveal>
+
+      <Reveal delay={0.2} className="mt-12">
+        <p className="text-sm font-medium text-muted-foreground">A platform for</p>
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+          {ROLE_VISUALS.map(({ id, label, Icon, iconClass }) => (
+            <span key={id} className="group inline-flex items-center gap-2">
+              <span
+                className={cn(
+                  "grid h-8 w-8 place-items-center rounded-lg shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105",
+                  iconClass,
+                )}
+                aria-hidden
+              >
+                <Icon className="h-4 w-4" />
+              </span>
+              <span className="text-sm font-bold tracking-tight">
+                {label === "Institution / TPO"
+                  ? "Institutions / TPOs"
+                  : label === "Company"
+                    ? "Companies"
+                    : `${label}s`}
+              </span>
+            </span>
+          ))}
+        </div>
+      </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function About() {
+  return (
+    <section id="about" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-background to-muted/20 py-24">
+      <AmbientLayer variant="left" />
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          What is SwapSkill?
+        </p>
+        <h2 className="mx-auto mt-4 max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-5xl">
+          A collaborative skill ecosystem, not just another platform.
+        </h2>
+        <p className="mx-auto mt-5 max-w-2xl text-center text-lg text-muted-foreground">
+          SwapSkill connects students, startups, mentors, institutions and companies to exchange
+          skills, build real-world experience, collaborate on projects and create meaningful
+          opportunities.
+        </p>
+
+        <div className="mt-14 grid gap-4 sm:grid-cols-2">
+          {NEEDS.map(({ Icon, text }, index) => (
+            <TiltCard
+              key={text}
+              delay={index * 0.06}
+              intensity={4}
+              lift={5}
+              className={cn(
+                "group surface-sheen flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-soft transition-shadow duration-300 hover:shadow-raised",
+                index === NEEDS.length - 1 && "sm:col-span-2 sm:max-w-[calc(50%-0.5rem)]",
+              )}
+            >
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
+                <Icon className="h-5 w-5" aria-hidden />
+              </span>
+              <span className="min-w-0 font-medium">{text}</span>
+            </TiltCard>
+          ))}
+        </div>
+
+        <p className="mt-12 text-center text-muted-foreground">
+          SwapSkill brings these different groups together — in one place.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function HowItWorks() {
+  return (
+    <section id="how-it-works" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
+      <AmbientLayer variant="right" />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          How it works
+        </p>
+        <h2 className="mt-4 text-center text-3xl font-bold tracking-tight sm:text-5xl">
+          Getting started is simple.
+        </h2>
+        <p className="mx-auto mt-5 max-w-2xl text-center text-lg text-muted-foreground">
+          A quick look at the SwapSkill journey — the full experience unlocks at launch.
+        </p>
+
+        <ol className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          {STEPS.map(({ Icon, title, body }, index) => (
+            <Reveal as="li" key={title} delay={index * 0.1} className="group">
+              <div className="flex items-center gap-4">
+                <span className="text-4xl font-bold text-foreground/15">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="hidden h-px flex-1 bg-border lg:block" />
+              </div>
+              <span className="mt-5 grid h-11 w-11 place-items-center rounded-xl bg-background text-foreground shadow-soft transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-raised">
+                <Icon className="h-5 w-5" aria-hidden />
+              </span>
+              <h3 className="mt-5 text-lg font-bold tracking-tight">{title}</h3>
+              <p className="mt-2 text-muted-foreground">{body}</p>
+            </Reveal>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function WhySwapSkill() {
+  return (
+    <section className="relative isolate overflow-hidden border-t border-border py-24">
+      <AmbientLayer variant="center" />
+      <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
+        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          Why SwapSkill
+        </p>
+        <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">
+          More than a profile. More than a resume.
+        </h2>
+        <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
+          SwapSkill focuses on what you can actually do — not just what you say you can do.
+        </p>
+
+        <div className="mt-12 flex flex-wrap justify-center gap-3">
+          {VALUE_PILLS.map(({ Icon, label }) => (
+            <span
+              key={label}
+              className="group inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-raised"
+            >
+              <Icon
+                className="h-4 w-4 text-muted-foreground transition-transform duration-300 group-hover:scale-110 group-hover:text-foreground"
+                aria-hidden
+              />
+              {label}
+            </span>
+          ))}
+        </div>
+
+        <p className="mt-14 text-lg font-semibold">What you can do matters.</p>
+      </div>
+    </section>
+  );
+}
+
+function WhoItsFor() {
+  const { openWaitlist, selectRole } = useWaitlist();
+
+  return (
+    <section id="who-its-for" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
+      <AmbientLayer variant="split" />
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          Who it's for
+        </p>
+        <h2 className="mt-4 text-center text-3xl font-bold tracking-tight sm:text-5xl">
+          Who is SwapSkill for?
+        </h2>
+        <p className="mt-5 text-center text-lg text-muted-foreground">
+          One ecosystem, five roles — find where you fit.
+        </p>
+
+        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {AUDIENCE.map((item, index) => {
+            const visual = ROLE_VISUALS.find((r) => r.id === item.id)!;
+            const { Icon, iconClass } = visual;
+            return (
+              <TiltCard
+                key={item.id}
+                delay={index * 0.07}
+                intensity={5}
+                lift={8}
+                className="group surface-sheen flex flex-col justify-between rounded-3xl border border-border bg-card p-7 shadow-soft transition-shadow duration-300 hover:shadow-elevated"
+              >
+                <span
+                  className={cn(
+                    "grid h-12 w-12 place-items-center rounded-2xl shadow-soft transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105",
+                    iconClass,
+                  )}
+                  aria-hidden
+                >
+                  <Icon className="h-6 w-6" />
+                </span>
+                <h3 className="mt-6 text-xl font-bold tracking-tight">{item.title}</h3>
+                <p className="mt-3 text-muted-foreground">{item.body}</p>
+                {item.badge ? (
+                  <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-mentor-soft px-3.5 py-1.5 text-sm font-semibold text-mentor">
+                    <CheckCircle2 className="h-4 w-4" aria-hidden />
+                    {item.badge}
+                  </span>
+                ) : null}
+                <Button
+                  variant="outline"
+                  className="mt-8 h-12 w-full rounded-full font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft"
+                  onClick={() => {
+                    selectRole(item.id);
+                    openWaitlist();
+                  }}
+                >
+                  {item.cta}
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
+                </Button>
+              </TiltCard>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FinalCta() {
+  return (
+    <section className="border-t border-border py-24">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Reveal className="relative isolate overflow-hidden rounded-[2rem] bg-foreground px-6 py-20 text-center text-background shadow-elevated sm:px-16">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(70%_90%_at_50%_0%,color-mix(in_oklab,var(--color-background)_14%,transparent),transparent_70%)]"
+          />
+          <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-tight sm:text-5xl">
+            Be among the first to experience SwapSkill.
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-background/70">
+            SwapSkill is getting ready to launch. Join the waitlist and be part of the community
+            from the beginning.
+          </p>
+          <div className="mt-10 flex justify-center">
+            <JoinWaitlistButton
+              size="lg"
+              variant="secondary"
+              className="h-13 rounded-full bg-background px-7 text-base font-semibold text-foreground shadow-raised transition-all duration-300 hover:-translate-y-0.5 hover:bg-background/90"
+            >
+              Join the Waitlist
+            </JoinWaitlistButton>
+          </div>
+          <ul className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm text-background/60">
+            {ROLE_VISUALS.map(({ id, label, Icon }) => (
+              <li key={id} className="inline-flex items-center gap-2">
+                <Icon className="h-4 w-4" aria-hidden />
+                {label === "Institution / TPO" ? "Institutions / TPOs" : label === "Company" ? "Companies" : `${label}s`}
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function SiteFooter() {
+  return (
+    <footer className="border-t border-border py-10">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm text-muted-foreground sm:flex-row sm:px-6">
+        <Logo />
+        <p>© {new Date().getFullYear()} SwapSkill. All rights reserved.</p>
+      </div>
+    </footer>
+  );
+}
+
+function Index() {
+  return (
+    <WaitlistProvider>
+      <SiteHeader />
+      <main className="bg-background">
+        <Hero />
+        <About />
+        <BuiltForEveryone />
+        <HowItWorks />
+        <WhySwapSkill />
+        <WhoItsFor />
+
+        <FinalCta />
+      </main>
+      <SiteFooter />
+      <WaitlistDialog />
+    </WaitlistProvider>
+  );
+}
