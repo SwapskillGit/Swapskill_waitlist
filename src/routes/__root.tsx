@@ -11,6 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE } from "../lib/site";
 
 function NotFoundComponent() {
   return (
