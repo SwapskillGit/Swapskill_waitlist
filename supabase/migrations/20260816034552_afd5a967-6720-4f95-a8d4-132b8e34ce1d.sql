@@ -1,0 +1,1 @@
+DELETE FROM public.waitlist_submissions WHERE id IN ('42e7f5aa-af7d-48e3-bc02-5dc5de7c890a','df57ff5d-d4b2-4d37-904f-d238118ef1ee','557b6bae-a8ca-44de-8f33-60d518980f5d','2199ceee-1dd9-4fbe-a07a-d83e91badc2b','75cc6b4d-1020-4dd0-9cf7-a26007351ef9');
