@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import logoMark from "@/assets/swapskill-mark.png.asset.json";
 import {
   ArrowRight,
   Building2,
