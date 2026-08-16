@@ -123,7 +123,7 @@ function Arc({ path, nodes }: { path: string; nodes: Node[] }) {
           aria-hidden
         >
           <span
-            className="node-ping grid shrink-0 -translate-x-1/2 place-items-center rounded-full bg-background"
+            className="node-highlight-ring grid shrink-0 -translate-x-1/2 place-items-center rounded-full bg-background"
             style={{
               width: n.size,
               height: n.size,
@@ -132,7 +132,11 @@ function Arc({ path, nodes }: { path: string; nodes: Node[] }) {
               marginLeft: 0,
             }}
           >
-            <n.Icon strokeWidth={1.7} style={{ width: n.size * 0.42, height: n.size * 0.42 }} />
+            <n.Icon
+              strokeWidth={1.7}
+              className="node-highlight-scale"
+              style={{ width: n.size * 0.42, height: n.size * 0.42, animationDelay: `${n.at}s` }}
+            />
           </span>
           <div className="-ml-[calc(var(--node-half))] whitespace-nowrap pt-1" style={{ ["--node-half" as string]: `${n.size / 2}px` }}>
             <p
