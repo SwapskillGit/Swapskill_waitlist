@@ -1,0 +1,2 @@
+ALTER TABLE public.waitlist_submissions DROP CONSTRAINT IF EXISTS waitlist_submissions_user_id_key;
+DROP INDEX IF EXISTS public.waitlist_submissions_user_id_key;

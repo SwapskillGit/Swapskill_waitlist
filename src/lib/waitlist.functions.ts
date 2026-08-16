@@ -92,13 +92,20 @@ export const submitWaitlistFn = createServerFn({ method: "POST" })
       });
 
     if (error) {
-      if (error.code === "23505") {
+      // Only the email+role unique index means "already on the waitlist".
+      // Any other constraint failure is a plain error, not a duplicate.
+      const details = `${error.message ?? ""} ${error.details ?? ""}`;
+      const isEmailRoleDuplicate =
+        error.code === "23505" &&
+        details.includes("waitlist_submissions_email_role_idx");
+      if (isEmailRoleDuplicate) {
         return {
           ok: false as const,
           duplicate: true as const,
           message: "This email is already on the waitlist for this role.",
         };
       }
+
       console.error("waitlist insert failed", error);
       return {
         ok: false as const,
