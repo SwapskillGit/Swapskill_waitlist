@@ -12,7 +12,7 @@ export interface AdminSubmission {
   city: string;
   early_join_interest: number;
   additional_notes: string | null;
-  role_details: Record<string, unknown>;
+  role_details: Record<string, string | string[] | number | null>;
   created_at: string;
   updated_at: string;
 }
@@ -60,6 +60,6 @@ export const listSubmissionsFn = createServerFn({ method: "GET" })
 
     return (data ?? []).map((row) => ({
       ...row,
-      role_details: (row.role_details ?? {}) as Record<string, unknown>,
+      role_details: (row.role_details ?? {}) as Record<string, string | string[] | number | null>,
     })) as AdminSubmission[];
   });
