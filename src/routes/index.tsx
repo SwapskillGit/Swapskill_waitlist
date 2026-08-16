@@ -27,6 +27,7 @@ import { JoinWaitlistButton } from "@/components/waitlist/JoinWaitlistButton";
 import { WaitlistDialog } from "@/components/waitlist/WaitlistDialog";
 import { ROLE_VISUALS } from "@/components/waitlist/role-visuals";
 import { WaitlistProvider, useWaitlist } from "@/components/waitlist/waitlist-context";
+import { OG_IMAGE_URL, SITE_DESCRIPTION, SITE_TITLE, siteUrl } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
