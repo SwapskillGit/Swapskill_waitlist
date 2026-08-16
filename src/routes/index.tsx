@@ -503,7 +503,7 @@ function SiteFooter() {
             </a>
           </div>
           <a
-            href="https://www.instagram.com/swapskill.in"
+            href="https://www.instagram.com/swapskill_official"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="SwapSkill on Instagram"
