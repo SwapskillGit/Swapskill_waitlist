@@ -1,13 +1,11 @@
 /**
  * Central site metadata for SEO.
  *
- * SITE_URL must be the FINAL production domain (e.g. "https://swapskill.com").
- * It is intentionally left empty until that domain is configured — never put a
- * preview, localhost, or temporary URL here. While empty, canonical/og:url/
- * og:image are emitted as root-relative paths, which crawlers resolve against
- * whatever origin serves the page.
+ * SITE_URL is the FINAL production domain. Never put a preview, localhost, or
+ * temporary URL here. canonical/og:url/og:image and the sitemap are all built
+ * from this value.
  */
-export const SITE_URL: string = ""; // TODO: set to the production domain once configured
+export const SITE_URL: string = "https://swapskill.in";
 
 export const SITE_NAME = "SwapSkill";
 export const SITE_TITLE = "SwapSkill — Where Skills Meet Opportunity";
