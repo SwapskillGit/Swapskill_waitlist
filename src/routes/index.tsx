@@ -25,6 +25,7 @@ import { AmbientLayer } from "@/components/background/AmbientLayer";
 import { HeroBackdrop } from "@/components/background/HeroBackdrop";
 import { BuiltForEveryone } from "@/components/BuiltForEveryone";
 import { WhySwapSkill } from "@/components/WhySwapSkill";
+import { WhoItsForEcosystem } from "@/components/WhoItsForEcosystem";
 
 import { Reveal } from "@/components/Reveal";
 import { TiltCard } from "@/components/TiltCard";
@@ -447,15 +448,49 @@ function HowItWorks() {
 }
 
 
+const ECOSYSTEM_AUDIENCE = [
+  {
+    id: "student" as const,
+    title: "Students",
+    body: "Learn, collaborate and gain real-world experience.",
+    cta: "Explore as Student",
+  },
+  {
+    id: "startup" as const,
+    title: "Startups",
+    body: "Find skilled talent to collaborate on projects and build faster.",
+    cta: "Explore as Startup",
+  },
+  {
+    id: "company" as const,
+    title: "Companies",
+    body: "Discover talent, collaborate and build strong teams.",
+    cta: "Explore as Company",
+  },
+  {
+    id: "institution" as const,
+    title: "Institutions / TPOs",
+    body: "Empower students with skills, exposure and real opportunities.",
+    cta: "Explore as Institution / TPO",
+  },
+  {
+    id: "mentor" as const,
+    title: "Mentors",
+    body: "Share your experience and shape the next generation.",
+    cta: "Explore as Mentor",
+  },
+];
+
 function WhoItsFor() {
   const { openWaitlist, selectRole } = useWaitlist();
 
   return (
-    <section id="who-its-for" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
-      <AmbientLayer variant="split" />
+    <section id="who-its-for" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-muted/40 via-background to-background py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+        <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+          <span aria-hidden className="mr-2 opacity-60">&#8226;&#8226;&#8226;</span>
           Who it's for
+          <span aria-hidden className="ml-2 opacity-60">&#8226;&#8226;&#8226;</span>
         </p>
         <h2 className="mt-4 text-center text-3xl font-bold tracking-tight sm:text-5xl">
           Who is SwapSkill for?
@@ -464,50 +499,13 @@ function WhoItsFor() {
           One ecosystem, five roles — find where you fit.
         </p>
 
-        <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {AUDIENCE.map((item, index) => {
-            const visual = ROLE_VISUALS.find((r) => r.id === item.id)!;
-            const { Icon, iconClass } = visual;
-            return (
-              <TiltCard
-                key={item.id}
-                delay={index * 0.07}
-                intensity={5}
-                lift={8}
-                className="group surface-sheen flex flex-col justify-between rounded-3xl border border-border bg-card p-7 shadow-soft transition-shadow duration-300 hover:shadow-elevated"
-              >
-                <span
-                  className={cn(
-                    "grid h-12 w-12 place-items-center rounded-2xl shadow-soft transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105",
-                    iconClass,
-                  )}
-                  aria-hidden
-                >
-                  <Icon className="h-6 w-6" />
-                </span>
-                <h3 className="mt-6 text-xl font-bold tracking-tight">{item.title}</h3>
-                <p className="mt-3 text-muted-foreground">{item.body}</p>
-                {item.badge ? (
-                  <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-mentor-soft px-3.5 py-1.5 text-sm font-semibold text-mentor">
-                    <CheckCircle2 className="h-4 w-4" aria-hidden />
-                    {item.badge}
-                  </span>
-                ) : null}
-                <Button
-                  variant="outline"
-                  className="mt-8 h-12 w-full rounded-full font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-soft"
-                  onClick={() => {
-                    selectRole(item.id);
-                    openWaitlist();
-                  }}
-                >
-                  {item.cta}
-                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden />
-                </Button>
-              </TiltCard>
-            );
-          })}
-        </div>
+        <WhoItsForEcosystem
+          items={ECOSYSTEM_AUDIENCE}
+          onSelect={(role) => {
+            selectRole(role);
+            openWaitlist();
+          }}
+        />
       </div>
     </section>
   );
