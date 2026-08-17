@@ -342,12 +342,48 @@ function About() {
   );
 }
 
+function JourneyEdges() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <svg
+        viewBox="0 0 200 600"
+        preserveAspectRatio="none"
+        className="absolute -left-10 top-0 hidden h-full w-[16vw] min-w-[180px] text-foreground/25 md:block"
+        fill="none"
+      >
+        <path
+          d="M182 20 C 60 120, 120 260, 40 360 C -10 430, 90 500, 150 580"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeDasharray="3 7"
+        />
+      </svg>
+      <svg
+        viewBox="0 0 200 600"
+        preserveAspectRatio="none"
+        className="absolute -right-10 top-0 hidden h-full w-[16vw] min-w-[180px] text-foreground/25 md:block"
+        fill="none"
+      >
+        <path
+          d="M18 20 C 140 120, 80 260, 160 360 C 210 430, 110 500, 50 580"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeDasharray="3 7"
+        />
+      </svg>
+    </div>
+  );
+}
+
 function HowItWorks() {
   return (
-    <section id="how-it-works" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
-      <AmbientLayer variant="right" />
+    <section
+      id="how-it-works"
+      className="relative isolate overflow-hidden border-t border-border bg-background py-24 sm:py-28"
+    >
+      <JourneyEdges />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+        <p className="text-center text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
           How it works
         </p>
         <h2 className="mt-4 text-center text-3xl font-bold tracking-tight sm:text-5xl">
@@ -357,26 +393,49 @@ function HowItWorks() {
           A quick look at the SwapSkill journey — the full experience unlocks at launch.
         </p>
 
-        <ol className="mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {STEPS.map(({ Icon, title, body }, index) => (
-            <Reveal as="li" key={title} delay={index * 0.1} className="group">
-              <div className="flex items-center gap-4">
-                <span className="text-4xl font-bold text-foreground/15">
+        <div className="relative mt-16 sm:mt-20">
+          {/* dotted connection line + nodes (desktop) */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[92px] hidden lg:block">
+            <div className="absolute left-[12.5%] right-[12.5%] top-1/2 -translate-y-1/2 border-t border-dashed border-border" />
+            {[25, 50, 75].map((left) => (
+              <span
+                key={left}
+                className="absolute top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-foreground/25"
+                style={{ left: `${left}%` }}
+              />
+            ))}
+          </div>
+          {/* vertical connection line (mobile / tablet) */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute bottom-10 left-1/2 top-10 -translate-x-1/2 border-l border-dashed border-border sm:hidden"
+          />
+
+          <ol className="relative grid gap-14 sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-4">
+            {STEPS.map(({ Icon, title, body }, index) => (
+              <Reveal
+                as="li"
+                key={title}
+                delay={index * 0.1}
+                className="group flex flex-col items-center text-center"
+              >
+                <span className="text-4xl font-bold tracking-tight sm:text-5xl">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="hidden h-px flex-1 bg-border lg:block" />
-              </div>
-              <span className="mt-5 grid h-11 w-11 place-items-center rounded-xl bg-background text-foreground shadow-soft transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-raised">
-                <Icon className="h-5 w-5" aria-hidden />
-              </span>
-              <h3 className="mt-5 text-lg font-bold tracking-tight">{title}</h3>
-              <p className="mt-2 text-muted-foreground">{body}</p>
-            </Reveal>
-          ))}
-        </ol>
+                <span className="relative mt-6 grid h-[88px] w-[88px] place-items-center rounded-full border border-border/60 bg-background text-foreground shadow-raised transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-elevated">
+                  <Icon className="h-8 w-8" strokeWidth={1.5} aria-hidden />
+                </span>
+                <span aria-hidden className="mt-7 block h-px w-8 bg-foreground/70" />
+                <h3 className="mt-5 max-w-[15rem] text-lg font-bold tracking-tight">{title}</h3>
+                <p className="mt-3 max-w-[16rem] text-muted-foreground">{body}</p>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   );
+
 }
 
 function WhySwapSkill() {
