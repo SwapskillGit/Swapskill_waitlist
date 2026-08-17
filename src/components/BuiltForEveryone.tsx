@@ -1,5 +1,27 @@
 import { useState } from "react";
-import { Check } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
+import {
+  Award,
+  Briefcase,
+  Building2,
+  ClipboardCheck,
+  Compass,
+  Folder,
+  GraduationCap,
+  Handshake,
+  Heart,
+  Landmark,
+  Lightbulb,
+  Link2,
+  Network,
+  Rocket,
+  Search,
+  Sparkles,
+  Target,
+  TrendingUp,
+  UserCheck,
+  Users,
+} from "lucide-react";
 
 import { ROLE_VISUALS } from "@/components/waitlist/role-visuals";
 import type { WaitlistRole } from "@/lib/waitlist-config";
@@ -13,75 +35,239 @@ const TAB_LABELS: Record<WaitlistRole, string> = {
   company: "Companies",
 };
 
-const ROLE_CONTENT: Record<WaitlistRole, { headline: string; points: string[] }> = {
+/** short label used inside the ecosystem visual */
+const NODE_LABELS: Record<WaitlistRole, string> = {
+  student: "STUDENTS",
+  startup: "STARTUPS",
+  mentor: "MENTORS",
+  institution: "INSTITUTIONS / TPOs",
+  company: "COMPANIES",
+};
+
+const ROLE_COLOR: Record<WaitlistRole, string> = {
+  student: "var(--color-student)",
+  startup: "var(--color-startup)",
+  mentor: "var(--color-mentor)",
+  institution: "var(--color-institution)",
+  company: "var(--color-company)",
+};
+
+interface RoleContent {
+  headline: string;
+  /** phrase inside headline rendered in the role's accent colour */
+  accent: string;
+  points: { text: string; Icon: LucideIcon }[];
+  closing: [string, string];
+}
+
+const ROLE_CONTENT: Record<WaitlistRole, RoleContent> = {
   student: {
     headline:
       "Learn, collaborate and gain real-world experience by applying your skills to meaningful opportunities.",
+    accent: "real-world experience",
     points: [
-      "Earn a verified Proof of Work certificate",
-      "Build real-world experience",
-      "Work on meaningful projects",
-      "Showcase your skills",
-      "Connect with startups and companies",
-      "Learn from mentors",
-      "Build a stronger professional profile",
+      { text: "Earn a verified Proof of Work certificate", Icon: Award },
+      { text: "Build real-world experience", Icon: Briefcase },
+      { text: "Work on meaningful projects", Icon: Folder },
+      { text: "Showcase your skills", Icon: Sparkles },
+      { text: "Connect with startups and companies", Icon: Handshake },
+      { text: "Learn from mentors", Icon: Compass },
+      { text: "Build a stronger professional profile", Icon: UserCheck },
     ],
+    closing: ["experience", "opportunities"],
   },
   startup: {
     headline:
       "Find skilled students and emerging talent to collaborate on projects, solve problems and build your team.",
+    accent: "emerging talent",
     points: [
-      "Find emerging talent",
-      "Post skill-based requirements",
-      "Collaborate with students",
-      "Reduce early-stage hiring friction",
-      "Discover potential long-term talent",
+      { text: "Find emerging talent", Icon: Search },
+      { text: "Post skill-based requirements", Icon: ClipboardCheck },
+      { text: "Collaborate with students", Icon: Handshake },
+      { text: "Reduce early-stage hiring friction", Icon: Rocket },
+      { text: "Discover potential long-term talent", Icon: Target },
     ],
+    closing: ["talent", "collaboration"],
   },
   mentor: {
     headline:
       "Share your experience, guide emerging talent and contribute to meaningful skill development.",
+    accent: "guide emerging talent",
     points: [
-      "Guide students",
-      "Share professional knowledge",
-      "Support projects",
-      "Build meaningful professional connections",
+      { text: "Guide students", Icon: Compass },
+      { text: "Share professional knowledge", Icon: Lightbulb },
+      { text: "Support projects", Icon: Heart },
+      { text: "Build meaningful professional connections", Icon: Network },
     ],
+    closing: ["guidance", "impact"],
   },
   institution: {
     headline:
       "Help students build industry-ready skills, gain practical exposure and connect with opportunities beyond the classroom.",
+    accent: "industry-ready skills",
     points: [
-      "Encourage practical skill development",
-      "Improve student industry exposure",
-      "Connect students with startups and companies",
-      "Track participation and engagement",
+      { text: "Encourage practical skill development", Icon: GraduationCap },
+      { text: "Improve student industry exposure", Icon: Building2 },
+      { text: "Connect students with startups and companies", Icon: Link2 },
+      { text: "Track participation and engagement", Icon: TrendingUp },
     ],
+    closing: ["exposure", "placement readiness"],
   },
   company: {
     headline:
       "Discover emerging talent, collaborate with skilled individuals and build stronger future talent pipelines.",
+    accent: "future talent pipelines",
     points: [
-      "Discover emerging talent",
-      "Identify skill-based candidates",
-      "Collaborate before hiring",
-      "Build future talent pipelines",
+      { text: "Discover emerging talent", Icon: Search },
+      { text: "Identify skill-based candidates", Icon: UserCheck },
+      { text: "Collaborate before hiring", Icon: Handshake },
+      { text: "Build future talent pipelines", Icon: Users },
     ],
+    closing: ["skills", "hiring outcomes"],
   },
 };
+
+const ORDER: WaitlistRole[] = ["student", "startup", "mentor", "institution", "company"];
+
+/** highlight the accent phrase inside the headline */
+function Headline({ text, accent, color }: { text: string; accent: string; color: string }) {
+  const at = text.indexOf(accent);
+  if (at < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <span style={{ color }}>{accent}</span>
+      {text.slice(at + accent.length)}
+    </>
+  );
+}
+
+/** satellite ring positions (degrees, y-down) for the four non-active roles */
+const SATELLITES = [-140, -40, 40, 140];
+
+function Ecosystem({ active }: { active: WaitlistRole }) {
+  const others = ORDER.filter((r) => r !== active);
+  const ActiveIcon = ROLE_VISUALS.find((r) => r.id === active)!.Icon;
+
+  return (
+    <div className="relative mx-auto aspect-square w-full max-w-[26rem]">
+      {/* orbital rings */}
+      <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full" aria-hidden>
+        <ellipse
+          cx="200"
+          cy="200"
+          rx="170"
+          ry="150"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1"
+          strokeDasharray="3 8"
+          className="text-foreground/15 orbit-spin-slow"
+          style={{ transformOrigin: "200px 200px" }}
+        />
+        <ellipse
+          cx="200"
+          cy="200"
+          rx="110"
+          ry="96"
+          fill="none"
+          stroke={ROLE_COLOR[active]}
+          strokeOpacity="0.35"
+          strokeWidth="1"
+          strokeDasharray="2 7"
+          className="orbit-spin-reverse"
+          style={{ transformOrigin: "200px 200px" }}
+        />
+        {SATELLITES.map((deg, i) => {
+          const a = (deg * Math.PI) / 180;
+          const x = 200 + 170 * Math.cos(a);
+          const y = 200 + 150 * Math.sin(a);
+          return (
+            <line
+              key={i}
+              x1="200"
+              y1="200"
+              x2={x}
+              y2={y}
+              stroke={ROLE_COLOR[others[i]!]}
+              strokeOpacity="0.22"
+              strokeWidth="1"
+              strokeDasharray="2 6"
+            />
+          );
+        })}
+      </svg>
+
+      {/* central audience */}
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <div
+          key={active}
+          className="animate-scale-in grid place-items-center rounded-[2rem] border border-border/60 bg-card/90 shadow-elevated backdrop-blur-sm eco-float"
+          style={{
+            width: 128,
+            height: 128,
+            color: ROLE_COLOR[active],
+            boxShadow: `0 24px 60px -24px color-mix(in oklab, ${ROLE_COLOR[active]} 55%, transparent)`,
+          }}
+        >
+          <ActiveIcon className="h-12 w-12" strokeWidth={1.6} aria-hidden />
+        </div>
+        <p
+          className="mt-3 text-center text-[10px] font-bold tracking-[0.16em]"
+          style={{ color: ROLE_COLOR[active] }}
+        >
+          {NODE_LABELS[active]}
+        </p>
+      </div>
+
+      {/* satellites */}
+      {others.map((role, i) => {
+        const deg = SATELLITES[i]!;
+        const a = (deg * Math.PI) / 180;
+        const x = 50 + (170 * Math.cos(a) * 100) / 400;
+        const y = 50 + (150 * Math.sin(a) * 100) / 400;
+        const Icon = ROLE_VISUALS.find((r) => r.id === role)!.Icon;
+        return (
+          <div
+            key={role}
+            className="absolute -translate-x-1/2 -translate-y-1/2 text-center transition-all duration-500"
+            style={{ left: `${x}%`, top: `${y}%` }}
+          >
+            <span
+              className="eco-float mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-border/60 bg-card shadow-soft"
+              style={{ color: ROLE_COLOR[role], animationDelay: `${i * 0.6}s` }}
+            >
+              <Icon className="h-6 w-6" strokeWidth={1.7} aria-hidden />
+            </span>
+            <p className="mt-1.5 text-[9px] font-semibold tracking-[0.14em] text-muted-foreground">
+              {NODE_LABELS[role]}
+            </p>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 export function BuiltForEveryone() {
   const [active, setActive] = useState<WaitlistRole>("student");
   const visual = ROLE_VISUALS.find((r) => r.id === active)!;
   const content = ROLE_CONTENT[active];
   const { Icon } = visual;
+  const color = ROLE_COLOR[active];
 
   return (
-    <section id="built-for-everyone" className="border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
+    <section
+      id="built-for-everyone"
+      className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-muted/40 via-background to-background py-24"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <h2 className="text-center text-3xl font-bold tracking-tight sm:text-5xl">
-          Built differently for everyone.
+          Built differently for <span style={{ color }}>everyone</span>.
         </h2>
+        <p className="mx-auto mt-4 max-w-2xl text-center text-lg text-muted-foreground">
+          Choose your path and see how SwapSkill creates real impact for you.
+        </p>
 
         <div
           role="tablist"
@@ -101,49 +287,92 @@ export function BuiltForEveryone() {
                 className={cn(
                   "inline-flex items-center gap-2 whitespace-nowrap rounded-full border px-5 py-2.5 text-sm font-medium transition-all duration-300 hover:-translate-y-0.5",
                   isActive
-                    ? "border-foreground bg-foreground text-background shadow-raised"
+                    ? "border-transparent text-background shadow-raised"
                     : "border-border bg-card text-foreground shadow-soft hover:bg-accent hover:shadow-raised",
                 )}
+                style={
+                  isActive
+                    ? {
+                        backgroundColor: ROLE_COLOR[role.id],
+                        boxShadow: `0 12px 30px -12px color-mix(in oklab, ${ROLE_COLOR[role.id]} 70%, transparent)`,
+                      }
+                    : undefined
+                }
               >
-                <RoleIcon className="h-4 w-4" aria-hidden />
+                <RoleIcon
+                  className="h-4 w-4"
+                  style={isActive ? undefined : { color: ROLE_COLOR[role.id] }}
+                  aria-hidden
+                />
                 {TAB_LABELS[role.id]}
               </button>
             );
           })}
         </div>
 
-        <div className="surface-sheen mt-10 rounded-3xl border border-border bg-card p-6 shadow-raised transition-shadow duration-300 hover:shadow-elevated sm:p-10">
-          <div className="flex items-start gap-4">
-            <span
-              className={cn(
-                "grid h-12 w-12 shrink-0 place-items-center rounded-2xl shadow-soft",
-                visual.iconClass,
-              )}
-            >
-              <Icon className="h-6 w-6" aria-hidden />
-            </span>
+        <div className="surface-sheen mt-10 rounded-3xl border border-border bg-card/80 p-6 shadow-raised backdrop-blur-sm transition-shadow duration-300 hover:shadow-elevated sm:p-10">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+            {/* left: content */}
+            <div key={active} className="animate-fade-in min-w-0">
+              <div className="flex items-start gap-4">
+                <span
+                  className={cn(
+                    "grid h-12 w-12 shrink-0 place-items-center rounded-2xl shadow-soft",
+                    visual.iconClass,
+                  )}
+                >
+                  <Icon className="h-6 w-6" aria-hidden />
+                </span>
+                <div className="min-w-0">
+                  <p
+                    className="text-xs font-semibold uppercase tracking-[0.14em]"
+                    style={{ color }}
+                  >
+                    How {TAB_LABELS[active]} use SwapSkill
+                  </p>
+                  <h3 className="mt-2 text-xl font-bold leading-snug sm:text-2xl">
+                    <Headline text={content.headline} accent={content.accent} color={color} />
+                  </h3>
+                  <span
+                    className="mt-4 block h-1 w-10 rounded-full"
+                    style={{ backgroundColor: color }}
+                  />
+                </div>
+              </div>
+
+              <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+                {content.points.map(({ text, Icon: PointIcon }) => (
+                  <li
+                    key={text}
+                    className="flex items-center gap-3 rounded-xl border border-border/60 bg-muted/40 px-4 py-3 text-sm transition-colors duration-200 hover:bg-muted"
+                  >
+                    <span
+                      className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-background"
+                      style={{ color }}
+                    >
+                      <PointIcon className="h-4 w-4" aria-hidden />
+                    </span>
+                    {text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* right: ecosystem */}
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                How {TAB_LABELS[active]} use SwapSkill
-              </p>
-              <h3 className="mt-2 text-xl font-bold leading-snug sm:text-2xl">
-                {content.headline}
-              </h3>
+              <Ecosystem active={active} />
             </div>
           </div>
-
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-            {content.points.map((point) => (
-              <li
-                key={point}
-                className="flex items-center gap-3 rounded-xl bg-muted/60 px-4 py-3.5 text-sm transition-colors duration-200 hover:bg-muted sm:text-base"
-              >
-                <Check className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                {point}
-              </li>
-            ))}
-          </ul>
         </div>
+
+        <p className="mt-8 flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
+          <Sparkles className="h-4 w-4" style={{ color }} aria-hidden />
+          <span>
+            SwapSkill empowers {TAB_LABELS[active].toLowerCase()} to turn skills into{" "}
+            <span style={{ color }}>{content.closing[0]}</span> and{" "}
+            <span style={{ color }}>{content.closing[1]}</span>.
+          </span>
+        </p>
       </div>
     </section>
   );
