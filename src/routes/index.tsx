@@ -76,12 +76,38 @@ const NAV_LINKS = [
 ];
 
 const NEEDS = [
-  { Icon: GraduationCap, text: "Students need experience." },
-  { Icon: Rocket, text: "Startups need skilled people." },
-  { Icon: Building2, text: "Companies need emerging talent." },
-  { Icon: Users, text: "Mentors want to guide talent." },
-  { Icon: Landmark, text: "Institutions want stronger industry exposure." },
+  {
+    Icon: GraduationCap,
+    title: "Students",
+    text: "Students need experience.",
+    iconClass: "bg-student-soft text-student",
+  },
+  {
+    Icon: Rocket,
+    title: "Startups",
+    text: "Startups need skilled people.",
+    iconClass: "bg-startup-soft text-startup",
+  },
+  {
+    Icon: Landmark,
+    title: "Institutions / TPOs",
+    text: "Institutions want stronger industry exposure.",
+    iconClass: "bg-institution-soft text-institution",
+  },
+  {
+    Icon: Users,
+    title: "Mentors",
+    text: "Mentors want to guide talent.",
+    iconClass: "bg-mentor-soft text-mentor",
+  },
+  {
+    Icon: Building2,
+    title: "Companies",
+    text: "Companies need emerging talent.",
+    iconClass: "bg-company-soft text-company",
+  },
 ];
+
 
 const STEPS = [
   {
