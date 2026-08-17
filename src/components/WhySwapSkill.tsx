@@ -49,7 +49,10 @@ export function WhySwapSkill() {
           {ITEMS.map(({ Icon, label, accent }, index) => (
             <div key={label} className="contents">
               {index > 0 && (
-                <Connector accent={ITEMS[index - 1].accent} delay={(index - 1) * PHASE} />
+                <Connector
+                  accent={ITEMS[index - 1]?.accent ?? accent}
+                  delay={(index - 1) * PHASE}
+                />
               )}
               <div
                 className={cn(
