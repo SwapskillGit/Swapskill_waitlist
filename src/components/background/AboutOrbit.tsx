@@ -18,8 +18,8 @@ const R_OUTER = 330;
 const R_INNER = 215;
 
 /** travelling point sweeps this angular range (degrees, y-down) */
-const START = -128;
-const END = 128;
+const START = -112;
+const END = 112;
 const CYCLE = 10; // seconds
 
 const polar = (r: number, deg: number) => {
@@ -43,11 +43,11 @@ interface OrbitNode {
 }
 
 const NODES: OrbitNode[] = [
-  { Icon: GraduationCap, deg: -118, radius: R_OUTER, color: "var(--color-student)", size: 62 },
-  { Icon: Rocket, deg: -146, radius: R_INNER, color: "var(--color-startup)", size: 58 },
-  { Icon: Users, deg: 150, radius: R_INNER, color: "var(--color-mentor)", size: 58 },
-  { Icon: Landmark, deg: 101, radius: R_INNER, color: "var(--color-institution)", size: 58 },
-  { Icon: Building2, deg: 118, radius: R_OUTER, color: "var(--color-company)", size: 62 },
+  { Icon: GraduationCap, deg: -100, radius: R_OUTER, color: "var(--color-student)", size: 62 },
+  { Icon: Rocket, deg: -108, radius: R_INNER, color: "var(--color-startup)", size: 58 },
+  { Icon: Users, deg: 112, radius: R_INNER, color: "var(--color-mentor)", size: 58 },
+  { Icon: Landmark, deg: 70, radius: R_INNER, color: "var(--color-institution)", size: 58 },
+  { Icon: Building2, deg: 100, radius: R_OUTER, color: "var(--color-company)", size: 62 },
 ];
 
 const timeAt = (deg: number) => {
@@ -61,7 +61,7 @@ export function AboutOrbit() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute left-0 top-1/2 -z-10 hidden h-[1100px] w-[480px] -translate-x-[14%] -translate-y-1/2 lg:block"
+      className="pointer-events-none absolute left-0 top-1/2 -z-10 hidden h-[1100px] w-[480px] -translate-y-1/2 lg:block"
     >
       <svg viewBox={`0 0 ${VB.w} ${VB.h}`} fill="none" className="h-full w-full">
         <defs>
