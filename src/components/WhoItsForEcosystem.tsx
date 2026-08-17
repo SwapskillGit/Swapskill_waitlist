@@ -31,7 +31,7 @@ const ROLE_GEOMETRY: Record<
   student: {
     angle: -90,
     color: "var(--student)",
-    card: "left-1/2 top-0 -translate-x-1/2",
+    card: "left-1/2 -top-8 -translate-x-1/2",
   },
   startup: {
     angle: -168,
