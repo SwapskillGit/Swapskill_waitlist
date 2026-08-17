@@ -279,7 +279,6 @@ function Hero() {
 function About() {
   return (
     <section id="about" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-background to-muted/20 py-24">
-      <AmbientLayer variant="left" />
       <AboutOrbit />
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
