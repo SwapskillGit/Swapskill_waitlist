@@ -19,8 +19,9 @@ interface Props {
 }
 
 const CX = 550;
-const CY = 450;
-const R = 322;
+const CY = 500;
+const R = 300;
+const H = 940;
 
 /** angle in degrees, svg coords (y down) */
 const ROLE_GEOMETRY: Record<
@@ -115,7 +116,8 @@ function RoleCard({
 
 function Hub() {
   return (
-    <div className="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 text-center">
+    <div className="pointer-events-none absolute left-1/2 z-0 -translate-x-1/2 -translate-y-1/2 text-center"
+      style={{ top: `${(CY / H) * 100}%` }}>
       <div className="grid h-[300px] w-[300px] place-items-center rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--student)_9%,transparent),transparent_70%)]">
         <div>
           <img
@@ -144,9 +146,9 @@ export function WhoItsForEcosystem({ items, onSelect }: Props) {
   return (
     <>
       {/* Desktop: circular ecosystem */}
-      <div className="relative mx-auto mt-12 hidden aspect-[1100/900] w-full max-w-[1100px] lg:block">
+      <div className="relative mx-auto mt-12 hidden aspect-[1100/940] w-full max-w-[1100px] lg:block">
         <svg
-          viewBox="0 0 1100 900"
+          viewBox="0 0 1100 940"
           className="pointer-events-none absolute inset-0 h-full w-full"
           aria-hidden
         >
