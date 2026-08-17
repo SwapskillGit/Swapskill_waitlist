@@ -283,6 +283,23 @@
   }
 
 
+  /* Why SwapSkill — signal travelling between the value cards */
+  .why-travel {
+    left: 0;
+    opacity: 0;
+    box-shadow: 0 0 10px color-mix(in oklab, var(--accent) 60%, transparent);
+    animation: why-travel 12s linear infinite;
+  }
+
+  .why-card {
+    animation: why-card-glow 12s ease-in-out infinite;
+  }
+
+  .why-card .why-card-icon {
+    animation: why-card-icon 12s ease-in-out infinite;
+    animation-delay: inherit;
+  }
+
   .ambient-grid {
     background-image:
       linear-gradient(to right, color-mix(in oklab, var(--color-foreground) 7%, transparent) 1px, transparent 1px),
@@ -411,5 +428,98 @@
   .orbit-spin-slow,
   .orbit-spin-reverse {
     animation: none;
+  }
+}
+
+@keyframes why-travel {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 1;
+  }
+  20% {
+    left: 100%;
+    opacity: 0;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes why-card-glow {
+  0%,
+  16%,
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px color-mix(in oklab, var(--color-foreground) 6%, transparent);
+    border-color: var(--color-border);
+  }
+  6% {
+    transform: translateY(-4px);
+    box-shadow:
+      0 10px 24px color-mix(in oklab, var(--accent) 12%, transparent),
+      0 0 0 1px color-mix(in oklab, var(--accent) 16%, transparent);
+    border-color: color-mix(in oklab, var(--accent) 22%, var(--color-border));
+  }
+}
+
+@keyframes why-card-icon {
+  0%,
+  16%,
+  100% {
+    transform: scale(1);
+    color: var(--color-foreground);
+  }
+  6% {
+    transform: scale(1.08);
+    color: var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-travel,
+  .why-card,
+  .why-card .why-card-icon {
+    animation: none !important;
+  }
+}
+
+/* How It Works — dot travelling along the dotted journey line */
+.journey-travel {
+  left: 12.5%;
+  opacity: 0;
+  animation: journey-travel 9s linear infinite;
+}
+
+@keyframes journey-travel {
+  0% {
+    left: 12.5%;
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  33.33% {
+    left: 87.5%;
+    opacity: 0;
+  }
+  100% {
+    left: 87.5%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-travel {
+    animation: none !important;
   }
 }
