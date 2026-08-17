@@ -20,6 +20,7 @@ import {
   Wrench,
 } from "lucide-react";
 
+import { AboutOrbit } from "@/components/background/AboutOrbit";
 import { AmbientLayer } from "@/components/background/AmbientLayer";
 import { HeroBackdrop } from "@/components/background/HeroBackdrop";
 import { BuiltForEveryone } from "@/components/BuiltForEveryone";
