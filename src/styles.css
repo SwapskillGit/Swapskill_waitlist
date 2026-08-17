@@ -489,3 +489,37 @@
     animation: none !important;
   }
 }
+
+/* How It Works — dot travelling along the dotted journey line */
+.journey-travel {
+  left: 12.5%;
+  opacity: 0;
+  animation: journey-travel 9s linear infinite;
+}
+
+@keyframes journey-travel {
+  0% {
+    left: 12.5%;
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  33.33% {
+    left: 87.5%;
+    opacity: 0;
+  }
+  100% {
+    left: 87.5%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-travel {
+    animation: none !important;
+  }
+}
