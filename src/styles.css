@@ -377,3 +377,39 @@
     animation: none;
   }
 }
+
+@keyframes eco-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.eco-float {
+  animation: eco-float 6s ease-in-out infinite;
+}
+
+@keyframes orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.orbit-spin-slow {
+  animation: orbit-spin 80s linear infinite;
+}
+
+.orbit-spin-reverse {
+  animation: orbit-spin 60s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eco-float,
+  .orbit-spin-slow,
+  .orbit-spin-reverse {
+    animation: none;
+  }
+}
