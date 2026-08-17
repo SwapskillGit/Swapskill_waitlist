@@ -279,6 +279,7 @@ function About() {
   return (
     <section id="about" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-background to-muted/20 py-24">
       <AmbientLayer variant="left" />
+      <AboutOrbit />
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           What is SwapSkill?
@@ -286,28 +287,47 @@ function About() {
         <h2 className="mx-auto mt-4 max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-5xl">
           A collaborative skill ecosystem, not just another platform.
         </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-center text-lg text-muted-foreground">
-          SwapSkill connects students, startups, mentors, institutions and companies to exchange
-          skills, build real-world experience, collaborate on projects and create meaningful
-          opportunities.
+        <p className="mx-auto mt-5 max-w-2xl text-center text-lg leading-relaxed text-muted-foreground">
+          SwapSkill connects students, startups, mentors, institutions and companies through
+          skills,{" "}
+          <span className="rounded-md bg-student-soft/70 px-1.5 py-0.5 text-foreground/80">
+            real-world experience
+          </span>
+          ,{" "}
+          <span className="rounded-md bg-company-soft/70 px-1.5 py-0.5 text-foreground/80">
+            meaningful collaboration
+          </span>{" "}
+          and{" "}
+          <span className="rounded-md bg-mentor-soft/70 px-1.5 py-0.5 text-foreground/80">
+            new opportunities
+          </span>
+          .
         </p>
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2">
-          {NEEDS.map(({ Icon, text }, index) => (
+          {NEEDS.map(({ Icon, title, text, iconClass }, index) => (
             <TiltCard
-              key={text}
+              key={title}
               delay={index * 0.06}
               intensity={4}
               lift={5}
               className={cn(
-                "group surface-sheen flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-soft transition-shadow duration-300 hover:shadow-raised",
-                index === NEEDS.length - 1 && "sm:col-span-2 sm:max-w-[calc(50%-0.5rem)]",
+                "group surface-sheen flex items-start gap-4 rounded-2xl border border-border bg-card p-5 shadow-soft transition-shadow duration-300 hover:shadow-raised",
+                index === NEEDS.length - 1 && "sm:col-span-2 sm:mx-auto sm:w-[calc(50%-0.5rem)]",
               )}
             >
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-muted text-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105">
-                <Icon className="h-5 w-5" aria-hidden />
+              <span
+                className={cn(
+                  "grid h-12 w-12 shrink-0 place-items-center rounded-2xl transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105",
+                  iconClass,
+                )}
+              >
+                <Icon className="h-6 w-6" aria-hidden />
               </span>
-              <span className="min-w-0 font-medium">{text}</span>
+              <span className="min-w-0">
+                <span className="block font-bold tracking-tight">{title}</span>
+                <span className="mt-1 block text-sm text-muted-foreground">{text}</span>
+              </span>
             </TiltCard>
           ))}
         </div>
@@ -316,6 +336,7 @@ function About() {
           SwapSkill brings these different groups together — in one place.
         </p>
       </div>
+
     </section>
   );
 }
