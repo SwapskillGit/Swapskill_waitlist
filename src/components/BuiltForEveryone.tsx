@@ -99,6 +99,7 @@ const ROLE_CONTENT: Record<WaitlistRole, RoleContent> = {
       { text: "Share professional knowledge", Icon: Lightbulb },
       { text: "Support projects", Icon: Heart },
       { text: "Build meaningful professional connections", Icon: Network },
+      { text: "Guide startups with your expertise", Icon: Rocket },
     ],
     closing: ["guidance", "impact"],
   },
