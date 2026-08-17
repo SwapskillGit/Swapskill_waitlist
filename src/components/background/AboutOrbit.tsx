@@ -12,14 +12,14 @@ import logoMark from "@/assets/swapskill-mark.png.asset.json";
  */
 
 const VB = { w: 480, h: 1100 };
-const CX = 145;
+const CX = 200;
 const CY = 550;
-const R_OUTER = 330;
-const R_INNER = 215;
+const R_OUTER = 300;
+const R_INNER = 190;
 
 /** travelling point sweeps this angular range (degrees, y-down) */
-const START = -112;
-const END = 112;
+const START = -120;
+const END = 120;
 const CYCLE = 10; // seconds
 
 const polar = (r: number, deg: number) => {
@@ -43,11 +43,11 @@ interface OrbitNode {
 }
 
 const NODES: OrbitNode[] = [
-  { Icon: GraduationCap, deg: -100, radius: R_OUTER, color: "var(--color-student)", size: 62 },
-  { Icon: Rocket, deg: -108, radius: R_INNER, color: "var(--color-startup)", size: 58 },
-  { Icon: Users, deg: 112, radius: R_INNER, color: "var(--color-mentor)", size: 58 },
-  { Icon: Landmark, deg: 70, radius: R_INNER, color: "var(--color-institution)", size: 58 },
-  { Icon: Building2, deg: 100, radius: R_OUTER, color: "var(--color-company)", size: 62 },
+  { Icon: GraduationCap, deg: -114, radius: R_OUTER, color: "var(--color-student)", size: 62 },
+  { Icon: Rocket, deg: -135, radius: R_INNER, color: "var(--color-startup)", size: 58 },
+  { Icon: Users, deg: 152, radius: 170, color: "var(--color-mentor)", size: 58 },
+  { Icon: Landmark, deg: 100, radius: 170, color: "var(--color-institution)", size: 58 },
+  { Icon: Building2, deg: 117, radius: R_OUTER, color: "var(--color-company)", size: 62 },
 ];
 
 const timeAt = (deg: number) => {

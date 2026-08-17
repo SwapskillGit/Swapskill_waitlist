@@ -280,9 +280,11 @@ function About() {
   return (
     <section id="about" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-background to-muted/20 py-24">
       <AboutOrbit />
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:max-w-6xl lg:pl-[26rem] lg:pr-8">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:max-w-6xl lg:pl-[22rem] lg:pr-8">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+          <span aria-hidden className="mr-2">&#10022;</span>
           What is SwapSkill?
+          <span aria-hidden className="ml-2">&#10022;</span>
         </p>
         <h2 className="mx-auto mt-4 max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-5xl">
           A collaborative skill ecosystem, not just another platform.
