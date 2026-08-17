@@ -12,10 +12,10 @@ import logoMark from "@/assets/swapskill-mark.png.asset.json";
  */
 
 const VB = { w: 620, h: 980 };
-const CX = 150;
+const CX = 210;
 const CY = 490;
-const R_OUTER = 330;
-const R_INNER = 224;
+const R_OUTER = 300;
+const R_INNER = 210;
 
 /** travelling point sweeps this angular range (degrees, y-down) */
 const START = -104;
@@ -43,11 +43,11 @@ interface OrbitNode {
 }
 
 const NODES: OrbitNode[] = [
-  { Icon: GraduationCap, deg: -78, radius: R_OUTER, color: "var(--color-student)", size: 56 },
-  { Icon: Rocket, deg: -42, radius: R_OUTER, color: "var(--color-startup)", size: 52 },
-  { Icon: Users, deg: 0, radius: R_OUTER, color: "var(--color-mentor)", size: 52 },
-  { Icon: Landmark, deg: 34, radius: R_INNER, color: "var(--color-institution)", size: 52 },
-  { Icon: Building2, deg: 72, radius: R_OUTER, color: "var(--color-company)", size: 56 },
+  { Icon: GraduationCap, deg: -80, radius: R_OUTER, color: "var(--color-student)", size: 56 },
+  { Icon: Rocket, deg: -45, radius: R_OUTER, color: "var(--color-startup)", size: 52 },
+  { Icon: Users, deg: -8, radius: R_INNER, color: "var(--color-mentor)", size: 52 },
+  { Icon: Landmark, deg: 30, radius: R_INNER, color: "var(--color-institution)", size: 52 },
+  { Icon: Building2, deg: 68, radius: R_OUTER, color: "var(--color-company)", size: 56 },
 ];
 
 const timeAt = (deg: number) => ((deg - START) / (END - START)) * CYCLE;
@@ -58,7 +58,7 @@ export function AboutOrbit() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none absolute inset-y-0 left-0 -z-10 hidden w-[620px] -translate-x-[42%] lg:block"
+      className="pointer-events-none absolute left-0 top-1/2 -z-10 hidden h-[980px] w-[620px] -translate-x-[20%] -translate-y-1/2 lg:block"
     >
       <svg viewBox={`0 0 ${VB.w} ${VB.h}`} fill="none" className="h-full w-full">
         <defs>
