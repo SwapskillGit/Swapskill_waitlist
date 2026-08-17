@@ -25,6 +25,7 @@ import { AmbientLayer } from "@/components/background/AmbientLayer";
 import { HeroBackdrop } from "@/components/background/HeroBackdrop";
 import { BuiltForEveryone } from "@/components/BuiltForEveryone";
 import { WhySwapSkill } from "@/components/WhySwapSkill";
+import { WhoItsForEcosystem } from "@/components/WhoItsForEcosystem";
 
 import { Reveal } from "@/components/Reveal";
 import { TiltCard } from "@/components/TiltCard";
