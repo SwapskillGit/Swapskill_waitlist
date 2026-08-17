@@ -280,8 +280,8 @@ function About() {
   return (
     <section id="about" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-background to-muted/20 py-24">
       <AboutOrbit />
-      <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:max-w-6xl lg:pl-[26rem] lg:pr-8">
+        <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-primary">
           What is SwapSkill?
         </p>
         <h2 className="mx-auto mt-4 max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-5xl">
@@ -291,18 +291,17 @@ function About() {
           SwapSkill connects students, startups, mentors, institutions and companies through
           skills,{" "}
           <span className="rounded-md bg-student-soft/70 px-1.5 py-0.5 text-foreground/80">
-            real-world experience
-          </span>
-          ,{" "}
+            real-world experience,
+          </span>{" "}
           <span className="rounded-md bg-company-soft/70 px-1.5 py-0.5 text-foreground/80">
             meaningful collaboration
           </span>{" "}
           and{" "}
           <span className="rounded-md bg-mentor-soft/70 px-1.5 py-0.5 text-foreground/80">
-            new opportunities
+            new opportunities.
           </span>
-          .
         </p>
+
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2">
           {NEEDS.map(({ Icon, title, text, iconClass }, index) => (
