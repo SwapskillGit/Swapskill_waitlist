@@ -438,41 +438,6 @@ function HowItWorks() {
 
 }
 
-function WhySwapSkill() {
-  return (
-    <section className="relative isolate overflow-hidden border-t border-border py-24">
-      <AmbientLayer variant="center" />
-      <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-          Why SwapSkill
-        </p>
-        <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">
-          More than a profile. More than a resume.
-        </h2>
-        <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
-          SwapSkill focuses on what you can actually do — not just what you say you can do.
-        </p>
-
-        <div className="mt-12 flex flex-wrap justify-center gap-3">
-          {VALUE_PILLS.map(({ Icon, label }) => (
-            <span
-              key={label}
-              className="group inline-flex items-center gap-2 rounded-full border border-border bg-card px-5 py-3 text-sm font-medium shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-raised"
-            >
-              <Icon
-                className="h-4 w-4 text-muted-foreground transition-transform duration-300 group-hover:scale-110 group-hover:text-foreground"
-                aria-hidden
-              />
-              {label}
-            </span>
-          ))}
-        </div>
-
-        <p className="mt-14 text-lg font-semibold">What you can do matters.</p>
-      </div>
-    </section>
-  );
-}
 
 function WhoItsFor() {
   const { openWaitlist, selectRole } = useWaitlist();
