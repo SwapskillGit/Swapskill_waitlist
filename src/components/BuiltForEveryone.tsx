@@ -86,6 +86,7 @@ const ROLE_CONTENT: Record<WaitlistRole, RoleContent> = {
       { text: "Collaborate with students", Icon: Handshake },
       { text: "Reduce early-stage hiring friction", Icon: Rocket },
       { text: "Discover potential long-term talent", Icon: Target },
+      { text: "Get value from mentors", Icon: Compass },
     ],
     closing: ["talent", "collaboration"],
   },
