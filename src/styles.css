@@ -283,6 +283,23 @@
   }
 
 
+  /* Why SwapSkill — signal travelling between the value cards */
+  .why-travel {
+    left: 0;
+    opacity: 0;
+    box-shadow: 0 0 10px color-mix(in oklab, var(--accent) 60%, transparent);
+    animation: why-travel 12s linear infinite;
+  }
+
+  .why-card {
+    animation: why-card-glow 12s ease-in-out infinite;
+  }
+
+  .why-card .why-card-icon {
+    animation: why-card-icon 12s ease-in-out infinite;
+    animation-delay: inherit;
+  }
+
   .ambient-grid {
     background-image:
       linear-gradient(to right, color-mix(in oklab, var(--color-foreground) 7%, transparent) 1px, transparent 1px),
