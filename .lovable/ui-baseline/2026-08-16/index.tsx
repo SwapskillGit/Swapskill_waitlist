@@ -186,56 +186,56 @@ function Hero() {
       <HeroBackdrop />
 
       <div className="mx-auto max-w-3xl px-4 py-24 text-center sm:py-32">
-      <Reveal>
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-          Coming soon
-        </p>
-      </Reveal>
-      <Reveal delay={0.05}>
-        <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-6xl">
-          Where Skills Meet Opportunity.
-        </h1>
-      </Reveal>
-      <Reveal delay={0.1}>
-        <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
-          SwapSkill connects students, startups, mentors, institutions and companies through skills,
-          collaboration and real-world opportunities.
-        </p>
-      </Reveal>
-      <Reveal delay={0.15} className="mt-9 flex justify-center">
-        <JoinWaitlistButton
-          size="lg"
-          className="h-13 rounded-full px-7 text-base font-semibold shadow-raised transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevated active:translate-y-0"
-        >
-          Join the Waitlist
-        </JoinWaitlistButton>
-      </Reveal>
+        <Reveal>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            Coming soon
+          </p>
+        </Reveal>
+        <Reveal delay={0.05}>
+          <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-6xl">
+            Where Skills Meet Opportunity.
+          </h1>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
+            SwapSkill connects students, startups, mentors, institutions and companies through
+            skills, collaboration and real-world opportunities.
+          </p>
+        </Reveal>
+        <Reveal delay={0.15} className="mt-9 flex justify-center">
+          <JoinWaitlistButton
+            size="lg"
+            className="h-13 rounded-full px-7 text-base font-semibold shadow-raised transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevated active:translate-y-0"
+          >
+            Join the Waitlist
+          </JoinWaitlistButton>
+        </Reveal>
 
-      <Reveal delay={0.2} className="mt-12">
-        <p className="text-sm font-medium text-muted-foreground">A platform for</p>
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-          {ROLE_VISUALS.map(({ id, label, Icon, iconClass }) => (
-            <span key={id} className="group inline-flex items-center gap-2">
-              <span
-                className={cn(
-                  "grid h-8 w-8 place-items-center rounded-lg shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105",
-                  iconClass,
-                )}
-                aria-hidden
-              >
-                <Icon className="h-4 w-4" />
+        <Reveal delay={0.2} className="mt-12">
+          <p className="text-sm font-medium text-muted-foreground">A platform for</p>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            {ROLE_VISUALS.map(({ id, label, Icon, iconClass }) => (
+              <span key={id} className="group inline-flex items-center gap-2">
+                <span
+                  className={cn(
+                    "grid h-8 w-8 place-items-center rounded-lg shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105",
+                    iconClass,
+                  )}
+                  aria-hidden
+                >
+                  <Icon className="h-4 w-4" />
+                </span>
+                <span className="text-sm font-bold tracking-tight">
+                  {label === "Institution / TPO"
+                    ? "Institutions / TPOs"
+                    : label === "Company"
+                      ? "Companies"
+                      : `${label}s`}
+                </span>
               </span>
-              <span className="text-sm font-bold tracking-tight">
-                {label === "Institution / TPO"
-                  ? "Institutions / TPOs"
-                  : label === "Company"
-                    ? "Companies"
-                    : `${label}s`}
-              </span>
-            </span>
-          ))}
-        </div>
-      </Reveal>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -243,7 +243,10 @@ function Hero() {
 
 function About() {
   return (
-    <section id="about" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-background to-muted/20 py-24">
+    <section
+      id="about"
+      className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-background to-muted/20 py-24"
+    >
       <AmbientLayer variant="left" />
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
@@ -288,7 +291,10 @@ function About() {
 
 function HowItWorks() {
   return (
-    <section id="how-it-works" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
+    <section
+      id="how-it-works"
+      className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24"
+    >
       <AmbientLayer variant="right" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
@@ -363,7 +369,10 @@ function WhoItsFor() {
   const { openWaitlist, selectRole } = useWaitlist();
 
   return (
-    <section id="who-its-for" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24">
+    <section
+      id="who-its-for"
+      className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-muted/50 via-muted/25 to-background py-24"
+    >
       <AmbientLayer variant="split" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
@@ -454,7 +463,11 @@ function FinalCta() {
             {ROLE_VISUALS.map(({ id, label, Icon }) => (
               <li key={id} className="inline-flex items-center gap-2">
                 <Icon className="h-4 w-4" aria-hidden />
-                {label === "Institution / TPO" ? "Institutions / TPOs" : label === "Company" ? "Companies" : `${label}s`}
+                {label === "Institution / TPO"
+                  ? "Institutions / TPOs"
+                  : label === "Company"
+                    ? "Companies"
+                    : `${label}s`}
               </li>
             ))}
           </ul>

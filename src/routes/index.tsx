@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   GraduationCap,
   Handshake,
+  HelpCircle,
   Instagram,
   Landmark,
   Link2,
@@ -30,18 +31,137 @@ import { WhoItsForEcosystem } from "@/components/WhoItsForEcosystem";
 import { Reveal } from "@/components/Reveal";
 import { TiltCard } from "@/components/TiltCard";
 import { Button } from "@/components/ui/button";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
 import { JoinWaitlistButton } from "@/components/waitlist/JoinWaitlistButton";
 import { WaitlistDialog } from "@/components/waitlist/WaitlistDialog";
 import { ROLE_VISUALS } from "@/components/waitlist/role-visuals";
 import { WaitlistProvider, useWaitlist } from "@/components/waitlist/waitlist-context";
-import { OG_IMAGE_URL, SITE_DESCRIPTION, SITE_TITLE, siteUrl } from "@/lib/site";
+import {
+  LOGO_IMAGE_URL,
+  LOGO_MARK_URL,
+  OG_IMAGE_URL,
+  SITE_CONTACT,
+  SITE_DESCRIPTION,
+  SITE_FAQS,
+  SITE_KEYWORDS,
+  SITE_NAME,
+  SITE_TAGLINE,
+  SITE_TITLE,
+  siteUrl,
+} from "@/lib/site";
 import { cn } from "@/lib/utils";
+
+const schemaOrgGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": siteUrl("/#website"),
+      url: siteUrl("/"),
+      name: SITE_NAME,
+      headline: SITE_TAGLINE,
+      description: SITE_DESCRIPTION,
+      publisher: {
+        "@id": siteUrl("/#organization"),
+      },
+      inLanguage: "en-IN",
+    },
+    {
+      "@type": "Organization",
+      "@id": siteUrl("/#organization"),
+      name: SITE_NAME,
+      url: siteUrl("/"),
+      logo: {
+        "@type": "ImageObject",
+        url: LOGO_IMAGE_URL,
+        width: "607",
+        height: "143",
+      },
+      image: LOGO_MARK_URL,
+      description: SITE_DESCRIPTION,
+      sameAs: [SITE_CONTACT.instagram],
+      contactPoint: [
+        {
+          "@type": "ContactPoint",
+          telephone: "+91-8767327311",
+          contactType: "customer support",
+          email: SITE_CONTACT.email,
+          areaServed: "IN",
+          availableLanguage: ["English", "Hindi"],
+        },
+      ],
+      knowsAbout: [
+        "Skill Exchange",
+        "Experiential Learning",
+        "Student Internships",
+        "Startup Hiring",
+        "Proof of Work Verification",
+        "College Placements",
+        "Peer-to-Peer Learning",
+        "Career Readiness",
+      ],
+    },
+    {
+      "@type": "WebApplication",
+      "@id": siteUrl("/#app"),
+      name: "SwapSkill Platform",
+      applicationCategory: ["EducationalApplication", "BusinessApplication"],
+      operatingSystem: "All",
+      browserRequirements: "Requires JavaScript. Requires HTML5.",
+      offers: {
+        "@type": "Offer",
+        price: "0",
+        priceCurrency: "INR",
+        availability: "https://schema.org/InStock",
+        description: "Free Early Access Waitlist Registration",
+      },
+      featureList: [
+        "Verified Proof of Work Certificate",
+        "Student-Startup Collaboration",
+        "Peer-to-Peer Skill Swapping",
+        "Industry Mentorship & Feedback",
+        "College & TPO Placement Readiness",
+        "Early Talent Discovery Pipeline",
+      ],
+    },
+    {
+      "@type": "FAQPage",
+      "@id": siteUrl("/#faq"),
+      mainEntity: SITE_FAQS.map((faq) => ({
+        "@type": "Question",
+        name: faq.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: faq.answer,
+        },
+      })),
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": siteUrl("/#breadcrumb"),
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          name: "Home",
+          item: siteUrl("/"),
+        },
+      ],
+    },
+  ],
+};
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: SITE_TITLE },
       { name: "description", content: SITE_DESCRIPTION },
+      { name: "keywords", content: SITE_KEYWORDS.join(", ") },
       { property: "og:title", content: SITE_TITLE },
       { property: "og:description", content: SITE_DESCRIPTION },
       { property: "og:type", content: "website" },
@@ -49,22 +169,20 @@ export const Route = createFileRoute("/")({
       { property: "og:image", content: OG_IMAGE_URL },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "SwapSkill — Where Skills Meet Opportunity" },
+      { property: "og:locale", content: "en_IN" },
+      { property: "og:locale:alternate", content: "en_US" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: SITE_TITLE },
       { name: "twitter:description", content: SITE_DESCRIPTION },
       { name: "twitter:image", content: OG_IMAGE_URL },
+      { name: "twitter:image:alt", content: "SwapSkill — Where Skills Meet Opportunity" },
     ],
     links: [{ rel: "canonical", href: siteUrl("/") }],
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          name: "SwapSkill",
-          description: SITE_DESCRIPTION,
-          url: siteUrl("/"),
-        }),
+        children: JSON.stringify(schemaOrgGraph),
       },
     ],
   }),
@@ -74,8 +192,10 @@ export const Route = createFileRoute("/")({
 const NAV_LINKS = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
+  { href: "#built-for-everyone", label: "Roles" },
   { href: "#how-it-works", label: "How It Works" },
-  { href: "#who-its-for", label: "Who It's For" },
+  { href: "#who-its-for", label: "Ecosystem" },
+  { href: "#faq", label: "FAQ" },
 ];
 
 const NEEDS = [
@@ -111,7 +231,6 @@ const NEEDS = [
   },
 ];
 
-
 const STEPS = [
   {
     Icon: UserPlus,
@@ -135,74 +254,40 @@ const STEPS = [
   },
 ];
 
-const VALUE_PILLS = [
-  { Icon: Wrench, label: "Skills" },
-  { Icon: Sparkles, label: "Real-world experience" },
-  { Icon: Users, label: "Collaboration" },
-  { Icon: Link2, label: "Connections" },
-  { Icon: Target, label: "Opportunities" },
-];
-
-const AUDIENCE = [
-  {
-    id: "student" as const,
-    title: "Students",
-    body: "Learn, collaborate and gain real-world experience by applying your skills to meaningful opportunities.",
-    cta: "Explore as Student",
-    badge: "Verified Proof of Work Certificate",
-  },
-  {
-    id: "startup" as const,
-    title: "Startups",
-    body: "Find skilled students and emerging talent to collaborate on projects, solve problems and build your team.",
-    cta: "Explore as Startup",
-  },
-  {
-    id: "mentor" as const,
-    title: "Mentors",
-    body: "Share your experience, guide emerging talent and contribute to meaningful skill development.",
-    cta: "Explore as Mentor",
-  },
-  {
-    id: "institution" as const,
-    title: "Institutions / TPOs",
-    body: "Help students build industry-ready skills, gain practical exposure and connect with opportunities beyond the classroom.",
-    cta: "Explore as Institution / TPO",
-  },
-  {
-    id: "company" as const,
-    title: "Companies",
-    body: "Discover emerging talent, collaborate with skilled individuals and build stronger future talent pipelines.",
-    cta: "Explore as Company",
-  },
-];
-
-function Logo() {
+function Logo({ className = "" }: { className?: string }) {
   return (
-    <span className="flex items-center gap-2">
+    <a
+      href="#top"
+      aria-label="SwapSkill — Where Skills Meet Opportunity"
+      className={`group inline-flex items-center transition-opacity hover:opacity-90 active:scale-[0.98] ${className}`}
+    >
       <img
-        src={logoMark.url}
-        alt="SwapSkill logo"
-        className="h-7 w-auto sm:h-8"
-        width={40}
-        height={30}
+        src="/swapskill-logo.png"
+        alt="SwapSkill — Where Skills Meet Opportunity"
+        className="h-8 w-auto object-contain sm:h-9"
+        width={152}
+        height={36}
+        loading="eager"
+        decoding="async"
       />
-      <span className="text-lg font-bold tracking-tight sm:text-xl">SwapSkill</span>
-    </span>
+    </a>
   );
 }
 
 function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
-      <nav className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3.5 sm:px-6 lg:grid-cols-3">
+      <nav
+        aria-label="Main Navigation"
+        className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3.5 sm:px-6 lg:grid-cols-3"
+      >
         <Logo />
         <div className="hidden items-center justify-center gap-1 lg:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
+              className="whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium text-foreground/80 transition-colors hover:bg-muted hover:text-foreground"
             >
               {link.label}
             </a>
@@ -219,60 +304,60 @@ function SiteHeader() {
 function Hero() {
   return (
     <section id="home" className="relative isolate overflow-hidden">
-      {/* Layered ambient depth — purely decorative, very low contrast */}
+      {/* Layered ambient depth — purely decorative */}
       <HeroBackdrop />
 
       <div className="mx-auto max-w-3xl px-4 py-24 text-center sm:py-32">
-      <Reveal>
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-          Coming soon
-        </p>
-      </Reveal>
-      <Reveal delay={0.05}>
-        <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-6xl">
-          Where Skills Meet Opportunity.
-        </h1>
-      </Reveal>
-      <Reveal delay={0.1}>
-        <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
-          SwapSkill connects students, startups, mentors, institutions and companies through skills,
-          collaboration and real-world opportunities.
-        </p>
-      </Reveal>
-      <Reveal delay={0.15} className="mt-9 flex justify-center">
-        <JoinWaitlistButton
-          size="lg"
-          className="h-13 rounded-full px-7 text-base font-semibold shadow-raised transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevated active:translate-y-0"
-        >
-          Join the Waitlist
-        </JoinWaitlistButton>
-      </Reveal>
+        <Reveal>
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+            Early Access Waitlist
+          </p>
+        </Reveal>
+        <Reveal delay={0.05}>
+          <h1 className="mt-5 text-4xl font-bold tracking-tight sm:text-6xl">
+            Where Skills Meet Opportunity.
+          </h1>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-muted-foreground">
+            SwapSkill connects students, startups, mentors, institutions, and companies through
+            collaborative skill exchange, real projects, and verified Proof of Work.
+          </p>
+        </Reveal>
+        <Reveal delay={0.15} className="mt-9 flex justify-center">
+          <JoinWaitlistButton
+            size="lg"
+            className="h-13 rounded-full px-7 text-base font-semibold shadow-raised transition-all duration-300 hover:-translate-y-0.5 hover:shadow-elevated active:translate-y-0"
+          >
+            Join the Waitlist
+          </JoinWaitlistButton>
+        </Reveal>
 
-      <Reveal delay={0.2} className="mt-12">
-        <p className="text-sm font-medium text-muted-foreground">A platform for</p>
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-          {ROLE_VISUALS.map(({ id, label, Icon, iconClass }) => (
-            <span key={id} className="group inline-flex items-center gap-2">
-              <span
-                className={cn(
-                  "grid h-8 w-8 place-items-center rounded-lg shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105",
-                  iconClass,
-                )}
-                aria-hidden
-              >
-                <Icon className="h-4 w-4" />
+        <Reveal delay={0.2} className="mt-12">
+          <p className="text-sm font-medium text-muted-foreground">A collaborative ecosystem for</p>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+            {ROLE_VISUALS.map(({ id, label, Icon, iconClass }) => (
+              <span key={id} className="group inline-flex items-center gap-2">
+                <span
+                  className={cn(
+                    "grid h-8 w-8 place-items-center rounded-lg shadow-sm transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105",
+                    iconClass,
+                  )}
+                  aria-hidden
+                >
+                  <Icon className="h-4 w-4" />
+                </span>
+                <span className="text-sm font-bold tracking-tight">
+                  {label === "Institution / TPO"
+                    ? "Institutions / TPOs"
+                    : label === "Company"
+                      ? "Companies"
+                      : `${label}s`}
+                </span>
               </span>
-              <span className="text-sm font-bold tracking-tight">
-                {label === "Institution / TPO"
-                  ? "Institutions / TPOs"
-                  : label === "Company"
-                    ? "Companies"
-                    : `${label}s`}
-              </span>
-            </span>
-          ))}
-        </div>
-      </Reveal>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -280,20 +365,26 @@ function Hero() {
 
 function About() {
   return (
-    <section id="about" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-background to-muted/20 py-24">
+    <section
+      id="about"
+      className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-background to-muted/20 py-24"
+    >
       <AboutOrbit />
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:max-w-6xl lg:pl-[22rem] lg:pr-8">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-          <span aria-hidden className="mr-2">&#10022;</span>
+          <span aria-hidden className="mr-2">
+            &#10022;
+          </span>
           What is SwapSkill?
-          <span aria-hidden className="ml-2">&#10022;</span>
+          <span aria-hidden className="ml-2">
+            &#10022;
+          </span>
         </p>
         <h2 className="mx-auto mt-4 max-w-3xl text-center text-3xl font-bold tracking-tight sm:text-5xl">
           A collaborative skill ecosystem, not just another platform.
         </h2>
         <p className="mx-auto mt-5 max-w-2xl text-center text-lg leading-relaxed text-muted-foreground">
-          SwapSkill connects students, startups, mentors, institutions and companies through
-          skills,{" "}
+          SwapSkill connects students, startups, mentors, institutions and companies through skills,{" "}
           <span className="rounded-md bg-student-soft/70 px-1.5 py-0.5 text-foreground/80">
             real-world experience,
           </span>{" "}
@@ -305,7 +396,6 @@ function About() {
             new opportunities.
           </span>
         </p>
-
 
         <div className="mt-14 grid gap-4 sm:grid-cols-2">
           {NEEDS.map(({ Icon, title, text, iconClass }, index) => (
@@ -339,7 +429,6 @@ function About() {
           SwapSkill brings these different groups together — in one place.
         </p>
       </div>
-
     </section>
   );
 }
@@ -397,7 +486,10 @@ function HowItWorks() {
 
         <div className="relative mt-16 sm:mt-20">
           {/* dotted connection line + nodes (desktop) */}
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[92px] hidden lg:block">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-[92px] hidden lg:block"
+          >
             <div className="absolute left-[12.5%] right-[12.5%] top-1/2 -translate-y-1/2 border-t border-dashed border-border" />
             {[25, 50, 75].map((left) => (
               <span
@@ -444,9 +536,7 @@ function HowItWorks() {
       </div>
     </section>
   );
-
 }
-
 
 const ECOSYSTEM_AUDIENCE = [
   {
@@ -485,12 +575,19 @@ function WhoItsFor() {
   const { openWaitlist, selectRole } = useWaitlist();
 
   return (
-    <section id="who-its-for" className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-muted/40 via-background to-background py-24">
+    <section
+      id="who-its-for"
+      className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-muted/40 via-background to-background py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <p className="text-center text-sm font-semibold uppercase tracking-[0.18em] text-primary">
-          <span aria-hidden className="mr-2 opacity-60">&#8226;&#8226;&#8226;</span>
+          <span aria-hidden className="mr-2 opacity-60">
+            &#8226;&#8226;&#8226;
+          </span>
           Who it's for
-          <span aria-hidden className="ml-2 opacity-60">&#8226;&#8226;&#8226;</span>
+          <span aria-hidden className="ml-2 opacity-60">
+            &#8226;&#8226;&#8226;
+          </span>
         </p>
         <h2 className="mt-4 text-center text-3xl font-bold tracking-tight sm:text-5xl">
           Who is SwapSkill for?
@@ -506,6 +603,67 @@ function WhoItsFor() {
             openWaitlist();
           }}
         />
+      </div>
+    </section>
+  );
+}
+
+function FAQSection() {
+  return (
+    <section
+      id="faq"
+      className="relative isolate overflow-hidden border-t border-border bg-gradient-to-b from-background via-muted/20 to-background py-24 sm:py-28"
+    >
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <div className="text-center">
+          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">
+            <span aria-hidden className="mr-2">
+              &#10022;
+            </span>
+            Frequently Asked Questions
+            <span aria-hidden className="ml-2">
+              &#10022;
+            </span>
+          </p>
+          <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">
+            Everything you need to know about SwapSkill.
+          </h2>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-muted-foreground">
+            Clear answers about our skill ecosystem, proof-of-work certificates, startup
+            collaboration, and early access.
+          </p>
+        </div>
+
+        <div className="mt-14 rounded-3xl border border-border/80 bg-card p-6 shadow-raised backdrop-blur-sm sm:p-8">
+          <Accordion type="single" collapsible className="w-full">
+            {SITE_FAQS.map((faq, index) => (
+              <AccordionItem
+                key={faq.question}
+                value={`item-${index}`}
+                className={cn("border-border/60", index === SITE_FAQS.length - 1 && "border-b-0")}
+              >
+                <AccordionTrigger className="text-left text-base font-semibold transition-colors hover:text-primary sm:text-lg">
+                  {faq.question}
+                </AccordionTrigger>
+                <AccordionContent className="text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+
+        <div className="mt-10 text-center">
+          <p className="text-sm text-muted-foreground">
+            Have more questions? Reach us directly at{" "}
+            <a
+              href={`mailto:${SITE_CONTACT.email}`}
+              className="font-medium text-foreground underline underline-offset-4 transition-colors hover:text-primary"
+            >
+              {SITE_CONTACT.email}
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   );
@@ -540,7 +698,11 @@ function FinalCta() {
             {ROLE_VISUALS.map(({ id, label, Icon }) => (
               <li key={id} className="inline-flex items-center gap-2">
                 <Icon className="h-4 w-4" aria-hidden />
-                {label === "Institution / TPO" ? "Institutions / TPOs" : label === "Company" ? "Companies" : `${label}s`}
+                {label === "Institution / TPO"
+                  ? "Institutions / TPOs"
+                  : label === "Company"
+                    ? "Companies"
+                    : `${label}s`}
               </li>
             ))}
           </ul>
@@ -590,7 +752,9 @@ function SiteFooter() {
             <Instagram className="size-4" />
           </a>
         </div>
-        <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} SwapSkill. All rights reserved.</p>
+        <p className="text-sm text-muted-foreground">
+          © {new Date().getFullYear()} SwapSkill. All rights reserved.
+        </p>
       </div>
     </footer>
   );
@@ -607,7 +771,7 @@ function Index() {
         <HowItWorks />
         <WhySwapSkill />
         <WhoItsFor />
-
+        <FAQSection />
         <FinalCta />
       </main>
       <SiteFooter />

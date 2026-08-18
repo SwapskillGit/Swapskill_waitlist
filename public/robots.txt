@@ -1,8 +1,26 @@
 User-agent: Googlebot
 Allow: /
+Disallow: /auth
+Disallow: /admin
+Disallow: /_authenticated/
 
 User-agent: Bingbot
 Allow: /
+Disallow: /auth
+Disallow: /admin
+Disallow: /_authenticated/
+
+User-agent: Applebot
+Allow: /
+Disallow: /auth
+Disallow: /admin
+Disallow: /_authenticated/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /auth
+Disallow: /admin
+Disallow: /_authenticated/
 
 User-agent: Twitterbot
 Allow: /
@@ -10,7 +28,16 @@ Allow: /
 User-agent: facebookexternalhit
 Allow: /
 
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: WhatsApp
+Allow: /
+
 User-agent: *
 Allow: /
+Disallow: /auth
+Disallow: /admin
+Disallow: /_authenticated/
 
 Sitemap: https://swapskill.in/sitemap.xml

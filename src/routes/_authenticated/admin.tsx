@@ -35,7 +35,7 @@ export const Route = createFileRoute("/_authenticated/admin")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "robots", content: "noindex" },
+      { name: "robots", content: "noindex, nofollow" },
     ],
   }),
 });
@@ -252,7 +252,9 @@ function AdminPage() {
               </Button>
             </div>
           ) : pageRows.length === 0 ? (
-            <p className="p-6 text-sm text-muted-foreground">No registrations match your filters.</p>
+            <p className="p-6 text-sm text-muted-foreground">
+              No registrations match your filters.
+            </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">

@@ -34,10 +34,34 @@ function NetworkSvg({ mirrored = false }: { mirrored?: boolean }) {
       </g>
       <g fill="currentColor">
         <circle cx="36" cy="66" r="4" className="node-pulse opacity-45" />
-        <circle cx="62" cy="196" r="6" className="node-pulse opacity-40" style={{ animationDelay: "-3s" }} />
-        <circle cx="152" cy="190" r="5" className="node-pulse opacity-45" style={{ animationDelay: "-6s" }} />
-        <circle cx="128" cy="316" r="4" className="node-pulse opacity-40" style={{ animationDelay: "-9s" }} />
-        <circle cx="168" cy="366" r="3" className="node-pulse opacity-45" style={{ animationDelay: "-12s" }} />
+        <circle
+          cx="62"
+          cy="196"
+          r="6"
+          className="node-pulse opacity-40"
+          style={{ animationDelay: "-3s" }}
+        />
+        <circle
+          cx="152"
+          cy="190"
+          r="5"
+          className="node-pulse opacity-45"
+          style={{ animationDelay: "-6s" }}
+        />
+        <circle
+          cx="128"
+          cy="316"
+          r="4"
+          className="node-pulse opacity-40"
+          style={{ animationDelay: "-9s" }}
+        />
+        <circle
+          cx="168"
+          cy="366"
+          r="3"
+          className="node-pulse opacity-45"
+          style={{ animationDelay: "-12s" }}
+        />
         <circle cx="100" cy="120" r="1.6" className="opacity-45" />
         <circle cx="188" cy="260" r="1.6" className="opacity-40" />
         <circle cx="24" cy="292" r="1.6" className="opacity-40" />

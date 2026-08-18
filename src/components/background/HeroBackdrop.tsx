@@ -138,11 +138,11 @@ function Arc({ path, nodes }: { path: string; nodes: Node[] }) {
               style={{ width: n.size * 0.42, height: n.size * 0.42, animationDelay: `${n.at}s` }}
             />
           </span>
-          <div className="-ml-[calc(var(--node-half))] whitespace-nowrap pt-1" style={{ ["--node-half" as string]: `${n.size / 2}px` }}>
-            <p
-              className="text-[13px] font-bold tracking-[0.08em]"
-              style={{ color: n.color }}
-            >
+          <div
+            className="-ml-[calc(var(--node-half))] whitespace-nowrap pt-1"
+            style={{ ["--node-half" as string]: `${n.size / 2}px` }}
+          >
+            <p className="text-[13px] font-bold tracking-[0.08em]" style={{ color: n.color }}>
               {n.title}
             </p>
             <div className="mt-1.5 space-y-0.5 text-[13px] leading-[1.35] text-muted-foreground">

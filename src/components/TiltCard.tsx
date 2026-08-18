@@ -42,7 +42,10 @@ export function TiltCard({
   return (
     <motion.div
       ref={ref}
-      className={cn("[transform-style:preserve-3d] [perspective:1100px] will-change-transform", className)}
+      className={cn(
+        "[transform-style:preserve-3d] [perspective:1100px] will-change-transform",
+        className,
+      )}
       style={{ rotateX, rotateY }}
       initial={{ opacity: 0, y: 22, scale: 0.985 }}
       whileInView={{ opacity: 1, y: 0, scale: 1 }}

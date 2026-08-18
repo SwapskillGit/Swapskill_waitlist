@@ -71,7 +71,6 @@ export function WaitlistFormStep() {
     }
   };
 
-
   const renderField = (field: FieldConfig) => (
     <WaitlistField
       key={field.name}

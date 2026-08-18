@@ -37,8 +37,14 @@ export const submitWaitlistFn = createServerFn({ method: "POST" })
       return { ok: false as const, errors, message: "Please fix the highlighted fields." };
     }
 
-    const url = process.env["SUPABASE_URL"] || process.env["VITE_SUPABASE_URL"] || "https://vkglkqvyocoeoftrpfsg.supabase.co";
-    const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || process.env["VITE_SUPABASE_PUBLISHABLE_KEY"] || "sb_publishable_IayVbBzWnC1IyOLqsNYW_w_8Jgdn_gA";
+    const url =
+      process.env["SUPABASE_URL"] ||
+      process.env["VITE_SUPABASE_URL"] ||
+      "https://vkglkqvyocoeoftrpfsg.supabase.co";
+    const key =
+      process.env["SUPABASE_PUBLISHABLE_KEY"] ||
+      process.env["VITE_SUPABASE_PUBLISHABLE_KEY"] ||
+      "sb_publishable_IayVbBzWnC1IyOLqsNYW_w_8Jgdn_gA";
 
     const authHeader = getRequestHeader("authorization") ?? "";
     const token = authHeader.toLowerCase().startsWith("bearer ") ? authHeader.slice(7) : "";
@@ -76,28 +82,25 @@ export const submitWaitlistFn = createServerFn({ method: "POST" })
 
     // No RETURNING clause: anonymous submitters intentionally have no SELECT
     // policy on the table, so a representation read would fail the write.
-    const { error } = await client
-      .from("waitlist_submissions")
-      .insert({
-        user_id: userId,
-        role,
-        full_name: str(values["full_name"]),
-        email: str(values["email"]).toLowerCase(),
-        contact_number: str(values["contact_number"]),
-        state: str(values["state"]),
-        city: str(values["city"]),
-        early_join_interest: interest,
-        additional_notes: notes === "" ? null : notes,
-        role_details: roleDetails,
-      });
+    const { error } = await client.from("waitlist_submissions").insert({
+      user_id: userId,
+      role,
+      full_name: str(values["full_name"]),
+      email: str(values["email"]).toLowerCase(),
+      contact_number: str(values["contact_number"]),
+      state: str(values["state"]),
+      city: str(values["city"]),
+      early_join_interest: interest,
+      additional_notes: notes === "" ? null : notes,
+      role_details: roleDetails,
+    });
 
     if (error) {
       // Only the email+role unique index means "already on the waitlist".
       // Any other constraint failure is a plain error, not a duplicate.
       const details = `${error.message ?? ""} ${error.details ?? ""}`;
       const isEmailRoleDuplicate =
-        error.code === "23505" &&
-        details.includes("waitlist_submissions_email_role_idx");
+        error.code === "23505" && details.includes("waitlist_submissions_email_role_idx");
       if (isEmailRoleDuplicate) {
         return {
           ok: false as const,

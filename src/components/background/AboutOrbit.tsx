@@ -110,7 +110,12 @@ export function AboutOrbit() {
           height: 116,
         }}
       >
-        <img src={logoMark.url} alt="" className="h-11 w-11 opacity-80" />
+        <img
+          src={logoMark.url}
+          alt="SwapSkill Mark"
+          aria-hidden
+          className="h-12 w-12 object-contain opacity-95 transition-transform duration-300 hover:scale-105"
+        />
       </span>
 
       {NODES.map((n, i) => {

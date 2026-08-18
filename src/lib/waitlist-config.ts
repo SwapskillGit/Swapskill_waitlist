@@ -95,7 +95,13 @@ export const ROLES: RoleConfig[] = [
     label: "Startup",
     description: "Find student talent and collaborators early.",
     fields: [
-      { name: "startup_name", label: "Startup name", type: "text", required: true, placeholder: "e.g. Acme Labs" },
+      {
+        name: "startup_name",
+        label: "Startup name",
+        type: "text",
+        required: true,
+        placeholder: "e.g. Acme Labs",
+      },
       {
         name: "startup_stage",
         label: "Stage",
@@ -120,7 +126,12 @@ export const ROLES: RoleConfig[] = [
           "Finance",
         ],
       },
-      { name: "website_or_linkedin", label: "Website / LinkedIn", type: "text", placeholder: "e.g. acmelabs.com" },
+      {
+        name: "website_or_linkedin",
+        label: "Website / LinkedIn",
+        type: "text",
+        placeholder: "e.g. acmelabs.com",
+      },
       {
         name: "startup_description",
         label: "Tell us about your startup",
@@ -154,9 +165,25 @@ export const ROLES: RoleConfig[] = [
         ],
       },
       { name: "years_of_experience", label: "Years of experience", type: "number", required: true },
-      { name: "current_role", label: "Current role", type: "text", required: true, placeholder: "e.g. Senior PM at Acme" },
-      { name: "linkedin_profile", label: "LinkedIn profile", type: "text", placeholder: "linkedin.com/in/you" },
-      { name: "company_or_firm", label: "Company / Firm (optional)", type: "text", placeholder: "e.g. Acme Corp" },
+      {
+        name: "current_role",
+        label: "Current role",
+        type: "text",
+        required: true,
+        placeholder: "e.g. Senior PM at Acme",
+      },
+      {
+        name: "linkedin_profile",
+        label: "LinkedIn profile",
+        type: "text",
+        placeholder: "linkedin.com/in/you",
+      },
+      {
+        name: "company_or_firm",
+        label: "Company / Firm (optional)",
+        type: "text",
+        placeholder: "e.g. Acme Corp",
+      },
     ],
   },
   {
@@ -164,7 +191,13 @@ export const ROLES: RoleConfig[] = [
     label: "Institution / TPO",
     description: "Bring SwapSkill to your campus.",
     fields: [
-      { name: "institution_name", label: "Institution name", type: "text", required: true, placeholder: "e.g. XYZ College of Engineering" },
+      {
+        name: "institution_name",
+        label: "Institution name",
+        type: "text",
+        required: true,
+        placeholder: "e.g. XYZ College of Engineering",
+      },
       {
         name: "institution_role",
         label: "Your role (TPO / Faculty)",
@@ -177,7 +210,14 @@ export const ROLES: RoleConfig[] = [
         label: "Number of students",
         type: "select",
         required: true,
-        options: ["Under 500", "500-1,000", "1,000-2,500", "2,500-5,000", "5,000-10,000", "10,000+"],
+        options: [
+          "Under 500",
+          "500-1,000",
+          "1,000-2,500",
+          "2,500-5,000",
+          "5,000-10,000",
+          "10,000+",
+        ],
       },
       {
         name: "number_of_departments",
@@ -186,7 +226,12 @@ export const ROLES: RoleConfig[] = [
         required: true,
         options: ["1-5", "6-10", "11-15", "16-20", "21-30", "30+"],
       },
-      { name: "department", label: "Department (optional)", type: "text", placeholder: "e.g. Computer Science" },
+      {
+        name: "department",
+        label: "Department (optional)",
+        type: "text",
+        placeholder: "e.g. Computer Science",
+      },
     ],
   },
   {
@@ -194,7 +239,13 @@ export const ROLES: RoleConfig[] = [
     label: "Company",
     description: "Hire and collaborate with vetted talent.",
     fields: [
-      { name: "company_name", label: "Company name", type: "text", required: true, placeholder: "e.g. Acme Corp" },
+      {
+        name: "company_name",
+        label: "Company name",
+        type: "text",
+        required: true,
+        placeholder: "e.g. Acme Corp",
+      },
       {
         name: "industry",
         label: "Industry",
@@ -265,9 +316,7 @@ export const COMMON_FIELDS: FieldConfig[] = [
   },
 ];
 
-
-export const getRoleConfig = (role: WaitlistRole): RoleConfig =>
-  ROLES.find((r) => r.id === role)!;
+export const getRoleConfig = (role: WaitlistRole): RoleConfig => ROLES.find((r) => r.id === role)!;
 
 export type FieldValue = string | string[];
 export type WaitlistFormValues = Record<string, FieldValue>;

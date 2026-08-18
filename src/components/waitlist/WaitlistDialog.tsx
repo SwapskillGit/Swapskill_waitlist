@@ -24,7 +24,13 @@ export function WaitlistDialog() {
         </DialogDescription>
 
         <div className="flex shrink-0 items-center justify-between border-b border-border px-6 py-4 sm:px-8">
-          <span className="text-base font-semibold tracking-tight">SwapSkill</span>
+          <img
+            src="/swapskill-logo.png"
+            alt="SwapSkill"
+            className="h-6 w-auto object-contain"
+            width={120}
+            height={28}
+          />
           <DialogPrimitive.Close
             aria-label="Close"
             className="grid h-9 w-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

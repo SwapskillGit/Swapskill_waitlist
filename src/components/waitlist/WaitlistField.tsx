@@ -28,17 +28,12 @@ export function WaitlistField({ field, value, error, dependencyValue, onChange }
   const describedBy = error ? `${id}-error` : undefined;
 
   const dependencyKey = typeof dependencyValue === "string" ? dependencyValue : "";
-  const options = field.optionsBy
-    ? (field.optionsBy[dependencyKey] ?? [])
-    : (field.options ?? []);
+  const options = field.optionsBy ? (field.optionsBy[dependencyKey] ?? []) : (field.options ?? []);
   const locked = !!field.dependsOn && !dependencyKey && field.type === "select";
 
   const [custom, setCustom] = useState("");
   const selectedValues = Array.isArray(value) ? value : [];
-  const allOptions: string[] = [
-    ...options,
-    ...selectedValues.filter((v) => !options.includes(v)),
-  ];
+  const allOptions: string[] = [...options, ...selectedValues.filter((v) => !options.includes(v))];
   const addCustom = () => {
     const next = custom.trim();
     if (!next || selectedValues.includes(next)) {
@@ -48,7 +43,6 @@ export function WaitlistField({ field, value, error, dependencyValue, onChange }
     onChange([...selectedValues, next]);
     setCustom("");
   };
-
 
   return (
     <div className={cn("space-y-2", field.full && "sm:col-span-2")}>
@@ -155,13 +149,17 @@ export function WaitlistField({ field, value, error, dependencyValue, onChange }
                   }
                 }}
               />
-              <Button type="button" variant="outline" className="h-10 rounded-xl" onClick={addCustom}>
+              <Button
+                type="button"
+                variant="outline"
+                className="h-10 rounded-xl"
+                onClick={addCustom}
+              >
                 Add
               </Button>
             </div>
           ) : null}
         </div>
-
       ) : (
         <Input
           id={id}

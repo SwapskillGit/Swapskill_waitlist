@@ -24,10 +24,7 @@ const R = 300;
 const H = 940;
 
 /** angle in degrees, svg coords (y down) */
-const ROLE_GEOMETRY: Record<
-  WaitlistRole,
-  { angle: number; color: string; card: string }
-> = {
+const ROLE_GEOMETRY: Record<WaitlistRole, { angle: number; color: string; card: string }> = {
   student: {
     angle: -90,
     color: "var(--student)",
@@ -116,17 +113,19 @@ function RoleCard({
 
 function Hub() {
   return (
-    <div className="pointer-events-none absolute left-1/2 z-0 -translate-x-1/2 -translate-y-1/2 text-center"
-      style={{ top: `${(CY / H) * 100}%` }}>
+    <div
+      className="pointer-events-none absolute left-1/2 z-0 -translate-x-1/2 -translate-y-1/2 text-center"
+      style={{ top: `${(CY / H) * 100}%` }}
+    >
       <div className="grid h-[300px] w-[300px] place-items-center rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--student)_9%,transparent),transparent_70%)]">
         <div>
           <img
             src={logoMark.url}
-            alt=""
+            alt="SwapSkill Mark"
             aria-hidden
-            className="mx-auto h-14 w-auto"
-            width={80}
-            height={60}
+            className="mx-auto h-16 w-16 object-contain drop-shadow-sm"
+            width={64}
+            height={64}
           />
           <p className="mt-2 text-2xl font-bold tracking-tight">SwapSkill</p>
           <p className="mt-3 text-sm font-semibold leading-6 text-muted-foreground">
