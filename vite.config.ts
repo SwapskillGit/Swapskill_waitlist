@@ -16,7 +16,7 @@ export default defineConfig({
               inlineDynamicImports: true,
             },
           },
-        },
+        } as unknown as { preset: string },
       }
     : {}),
   tanstackStart: {
