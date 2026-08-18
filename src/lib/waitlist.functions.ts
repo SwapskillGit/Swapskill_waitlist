@@ -28,7 +28,7 @@ const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
  * that user; otherwise it is stored as an anonymous submission.
  */
 export const submitWaitlistFn = createServerFn({ method: "POST" })
-  .inputValidator((input: SubmitInput) => input)
+  .validator((input: SubmitInput) => input)
   .handler(async ({ data }) => {
     const { role, values, interest } = data;
 
@@ -37,8 +37,8 @@ export const submitWaitlistFn = createServerFn({ method: "POST" })
       return { ok: false as const, errors, message: "Please fix the highlighted fields." };
     }
 
-    const url = process.env["SUPABASE_URL"]!;
-    const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
+    const url = process.env["SUPABASE_URL"] || process.env["VITE_SUPABASE_URL"] || "https://vkglkqvyocoeoftrpfsg.supabase.co";
+    const key = process.env["SUPABASE_PUBLISHABLE_KEY"] || process.env["VITE_SUPABASE_PUBLISHABLE_KEY"] || "sb_publishable_IayVbBzWnC1IyOLqsNYW_w_8Jgdn_gA";
 
     const authHeader = getRequestHeader("authorization") ?? "";
     const token = authHeader.toLowerCase().startsWith("bearer ") ? authHeader.slice(7) : "";
