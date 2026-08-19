@@ -29,7 +29,7 @@ import { cn } from "@/lib/utils";
 
 const TAB_LABELS: Record<WaitlistRole, string> = {
   student: "Students",
-  startup: "Startups",
+  startup: "Startups & Founders",
   mentor: "Mentors",
   institution: "Institutions / TPOs",
   company: "Companies",
@@ -38,7 +38,7 @@ const TAB_LABELS: Record<WaitlistRole, string> = {
 /** short label used inside the ecosystem visual */
 const NODE_LABELS: Record<WaitlistRole, string> = {
   student: "STUDENTS",
-  startup: "STARTUPS",
+  startup: "STARTUPS & FOUNDERS",
   mentor: "MENTORS",
   institution: "INSTITUTIONS / TPOs",
   company: "COMPANIES",
@@ -63,67 +63,66 @@ interface RoleContent {
 const ROLE_CONTENT: Record<WaitlistRole, RoleContent> = {
   student: {
     headline:
-      "Learn, collaborate and gain real-world experience by applying your skills to meaningful opportunities.",
+      "Learn, collaborate and gain real-world experience by applying your skills to live startup projects.",
     accent: "real-world experience",
     points: [
-      { text: "Earn a verified Proof of Work certificate", Icon: Award },
-      { text: "Build real-world experience", Icon: Briefcase },
-      { text: "Work on meaningful projects", Icon: Folder },
-      { text: "Showcase your skills", Icon: Sparkles },
-      { text: "Connect with startups and companies", Icon: Handshake },
-      { text: "Learn from mentors", Icon: Compass },
-      { text: "Build a stronger professional profile", Icon: UserCheck },
+      { text: "Earn verifiable Proof of Work certificates", Icon: Award },
+      { text: "Collaborate on live startup projects & build tangible portfolios", Icon: Folder },
+      { text: "Swap skills peer-to-peer with other motivated builders", Icon: Sparkles },
+      { text: "Direct connections to startup founders and hiring companies", Icon: Handshake },
+      { text: "Get architectural guidance and 1-on-1 feedback from mentors", Icon: Compass },
+      { text: "Stand out in tech hiring with proven project deliverables", Icon: UserCheck },
     ],
     closing: ["experience", "opportunities"],
   },
   startup: {
     headline:
-      "Find skilled students and emerging talent to collaborate on projects, solve problems and build your team.",
-    accent: "emerging talent",
+      "Find skilled student builders and emerging talent to accelerate MVP development and build your core team.",
+    accent: "accelerate MVP development",
     points: [
-      { text: "Find emerging talent", Icon: Search },
-      { text: "Post skill-based requirements", Icon: ClipboardCheck },
-      { text: "Collaborate with students", Icon: Handshake },
-      { text: "Reduce early-stage hiring friction", Icon: Rocket },
-      { text: "Discover potential long-term talent", Icon: Target },
-      { text: "Get value from mentors", Icon: Compass },
+      { text: "Discover high-aptitude student developers, designers & marketers", Icon: Search },
+      { text: "Post project-specific requirements with zero recruiter overhead", Icon: ClipboardCheck },
+      { text: "Test collaboration on real deliverables before making full-time hires", Icon: Handshake },
+      { text: "Accelerate MVP and feature development rapidly", Icon: Rocket },
+      { text: "Build an early talent pipeline of proven contributors", Icon: Target },
+      { text: "Get technical advisory and sanity checks from industry mentors", Icon: Compass },
     ],
     closing: ["talent", "collaboration"],
   },
   mentor: {
     headline:
-      "Share your experience, guide emerging talent and contribute to meaningful skill development.",
+      "Share your expertise, guide emerging talent and scout early-stage innovative builders.",
     accent: "guide emerging talent",
     points: [
-      { text: "Guide students", Icon: Compass },
-      { text: "Share professional knowledge", Icon: Lightbulb },
-      { text: "Support projects", Icon: Heart },
-      { text: "Build meaningful professional connections", Icon: Network },
-      { text: "Guide startups with your expertise", Icon: Rocket },
+      { text: "Guide ambitious student builders on real-world projects", Icon: Compass },
+      { text: "Conduct technical code reviews and architectural advisories", Icon: Lightbulb },
+      { text: "Scout top 1% emerging talent and promising early startups", Icon: Target },
+      { text: "Build high-impact professional relationships across the ecosystem", Icon: Network },
+      { text: "Give back to the developer and student community", Icon: Heart },
     ],
     closing: ["guidance", "impact"],
   },
   institution: {
     headline:
-      "Help students build industry-ready skills, gain practical exposure and connect with opportunities beyond the classroom.",
+      "Help students build industry-ready skills, gain practical exposure and boost campus placement outcomes.",
     accent: "industry-ready skills",
     points: [
-      { text: "Encourage practical skill development", Icon: GraduationCap },
-      { text: "Improve student industry exposure", Icon: Building2 },
-      { text: "Connect students with startups and companies", Icon: Link2 },
-      { text: "Track participation and engagement", Icon: TrendingUp },
+      { text: "Integrate live corporate and startup projects into college cohorts", Icon: Building2 },
+      { text: "Boost student employability with verifiable Proof of Work portfolios", Icon: GraduationCap },
+      { text: "Establish direct industry-institute collaboration pipelines", Icon: Link2 },
+      { text: "Track student skill progression, project deliverables, and readiness", Icon: TrendingUp },
     ],
     closing: ["exposure", "placement readiness"],
   },
   company: {
     headline:
-      "Discover emerging talent, collaborate with skilled individuals and build stronger future talent pipelines.",
-    accent: "future talent pipelines",
+      "Discover pre-vetted candidates evaluated on genuine deliverables, GitHub code, and Proof of Work.",
+    accent: "genuine deliverables",
     points: [
-      { text: "Discover emerging talent", Icon: Search },
-      { text: "Identify skill-based candidates", Icon: UserCheck },
-      { text: "Collaborate before hiring", Icon: Handshake },
-      { text: "Build future talent pipelines", Icon: Users },
+      { text: "Access pre-screened freshers with verifiable Proof of Work", Icon: Search },
+      { text: "Evaluate candidates on real deliverables instead of inflated resumes", Icon: UserCheck },
+      { text: "Test collaboration through micro-projects before extending offers", Icon: Handshake },
+      { text: "Build a reliable, high-retention early talent hiring pipeline", Icon: Users },
     ],
     closing: ["skills", "hiring outcomes"],
   },

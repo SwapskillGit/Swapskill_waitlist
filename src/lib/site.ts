@@ -65,8 +65,9 @@ export const SITE_KEYWORDS = [
   "student freelancing platform",
   "learn by doing for students",
 
-  // Startup keywords
+  // Startup & Entrepreneur keywords
   "hire student developers",
+  "hire student developers for startup",
   "startup talent discovery",
   "early stage startup hiring",
   "find startup co creators",
@@ -74,6 +75,10 @@ export const SITE_KEYWORDS = [
   "hire interns for startups",
   "reduce hiring friction for startups",
   "startup project collaborators",
+  "find tech talent for MVP",
+  "early stage tech talent India",
+  "startup builder network",
+  "hire freelance students for startups",
 
   // Mentor keywords
   "startup mentorship platform",
@@ -82,6 +87,8 @@ export const SITE_KEYWORDS = [
   "become a tech mentor",
   "mentor emerging talent",
   "student mentorship network",
+  "guide early stage founders",
+  "tech advisory for student projects",
 
   // Institution / TPO keywords
   "TPO college placement platform",
@@ -90,6 +97,8 @@ export const SITE_KEYWORDS = [
   "college skill development partner",
   "training and placement officer tools",
   "college corporate tie ups",
+  "improve engineering college placements",
+  "practical student projects for TPOs",
 
   // Company & Recruiter keywords
   "skill verified hiring pipeline",
@@ -98,6 +107,8 @@ export const SITE_KEYWORDS = [
   "competency based hiring platform",
   "future talent discovery",
   "pre vetted candidate pipeline",
+  "hire freshers without resume screening",
+  "proof of work hiring for developers",
 ];
 
 export const SITE_CONTACT = {
@@ -123,19 +134,24 @@ export const SITE_FAQS: FaqItem[] = [
       "Students collaborate on genuine projects with startups, solve real-world industry challenges, and receive mentor feedback. Upon successful project completion, SwapSkill issues a verifiable Proof of Work certificate that showcases tangible accomplishments, skills demonstrated, and mentor validation—giving students a massive advantage over traditional static resumes.",
   },
   {
-    question: "How can startups and founders benefit from joining SwapSkill?",
+    question: "How do entrepreneurs and startups find reliable student builders and tech talent on SwapSkill?",
     answer:
-      "Startups can post project-specific requirements, discover highly motivated student builders (developers, designers, marketers), test real collaboration before committing to full-time hires, and access industry mentors to accelerate their product development with minimal friction.",
+      "Startups and early-stage founders can post project-specific requirements (such as web/mobile development, UI/UX design, AI integration, or growth marketing). SwapSkill matches them with motivated, pre-screened student builders. Founders can test collaboration on live deliverables before making full-time hiring commitments, while accessing industry mentors to accelerate product execution with zero agency fees.",
   },
   {
-    question: "How does SwapSkill support Colleges, Universities, and TPOs?",
+    question: "Why is SwapSkill's Proof of Work more valuable for recruiters than traditional resumes?",
     answer:
-      "SwapSkill partners with educational institutions and Training & Placement Officers (TPOs) to provide students with structured industry exposure, project-based learning, and direct corporate connections, directly improving placement statistics and employability rates.",
+      "Traditional resumes often suffer from keyword inflation and lack practical verification. SwapSkill's Proof of Work showcases verifiable project deliverables, live demos, repository contributions, and mentor feedback scorecards. This allows companies to assess real problem-solving capabilities, drastically cutting down hiring cycles and candidate mismatch.",
   },
   {
-    question: "How do Mentors and Companies participate in SwapSkill?",
+    question: "How does SwapSkill support Colleges, Universities, and Training & Placement Officers (TPOs)?",
     answer:
-      "Experienced professionals can join as Mentors to guide aspiring builders, review projects, and expand their professional influence. Companies and recruiters can tap into a verified talent pipeline where candidates are evaluated on real deliverables and proven competence rather than inflated resumes.",
+      "SwapSkill partners with educational institutions and TPOs to provide students with structured industry exposure, project-based learning, and direct corporate connections. Students graduate with demonstrable project portfolios, directly improving college placement rates and salary packages.",
+  },
+  {
+    question: "How do Mentors participate and guide talent on SwapSkill?",
+    answer:
+      "Experienced industry professionals join as Mentors to guide aspiring builders, conduct project reviews, share architectural feedback, and scout emerging talent early. Mentors expand their leadership influence and contribute to building the next generation of builders.",
   },
   {
     question: "Is joining the SwapSkill waitlist free?",
