@@ -6,16 +6,16 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const nitroPreset =
+  process.env["NITRO_PRESET"] ||
+  (process.env["VERCEL"] ? "vercel" : process.env["RENDER"] ? "render-com" : undefined);
+
 export default defineConfig({
-  ...(process.env["VERCEL"]
+  ...(nitroPreset
     ? {
         nitro: {
-          preset: "vercel",
-          rollupConfig: {
-            output: {
-              inlineDynamicImports: true,
-            },
-          },
+          preset: nitroPreset,
+          inlineDynamicImports: true,
         } as unknown as { preset: string },
       }
     : {}),

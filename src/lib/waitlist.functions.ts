@@ -40,11 +40,21 @@ export const submitWaitlistFn = createServerFn({ method: "POST" })
     const url =
       process.env["SUPABASE_URL"] ||
       process.env["VITE_SUPABASE_URL"] ||
-      "https://vkglkqvyocoeoftrpfsg.supabase.co";
+      import.meta.env["VITE_SUPABASE_URL"];
     const key =
       process.env["SUPABASE_PUBLISHABLE_KEY"] ||
       process.env["VITE_SUPABASE_PUBLISHABLE_KEY"] ||
-      "sb_publishable_IayVbBzWnC1IyOLqsNYW_w_8Jgdn_gA";
+      import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+
+    if (!url || !key) {
+      console.error(
+        "Missing Supabase environment variables (SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY)",
+      );
+      return {
+        ok: false as const,
+        message: "Waitlist service is temporarily unavailable. Please try again later.",
+      };
+    }
 
     const authHeader = getRequestHeader("authorization") ?? "";
     const token = authHeader.toLowerCase().startsWith("bearer ") ? authHeader.slice(7) : "";
